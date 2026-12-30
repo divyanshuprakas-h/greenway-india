@@ -1,0 +1,22 @@
+{
+  "name":"greenway-india-practice",
+  "version":"1.0.0",
+  "private":true,
+  "type":"module",
+  "engines":{"node":">=22.13.0"},
+  "scripts":{
+    "demo":"node scripts/launch.js",
+    "intake":"node scripts/intake.js",
+    "setup":"node scripts/setup.js",
+    "account":"node scripts/account.js",
+    "invite":"node scripts/invite.js",
+    "start":"node server/local.js",
+    "build":"node scripts/build.js",
+    "replay":"node scripts/replay.js",
+    "check:journey":"node scripts/check-journey.js",
+    "check:http":"node scripts/check-http.js",
+    "test":"node --test tests/*.test.js"
+  },
+  "dependencies":{"jose":"file:vendor/jose-5.10.0.tgz"},
+  "devDependencies":{"esbuild":"0.25.12"}
+}

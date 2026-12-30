@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+GreenWay-India.html
+GreenWay-India-Source.zip
+practice.sqlite*
+accounts.sqlite*
+*.zip
+*.sqlite*
+.env
+.env.*
+GreenWay-Offline.html
+
+# Local operator files and standalone prototypes
+/GreenWay-*.html
+*.pem
+*.key

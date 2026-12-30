@@ -1,0 +1,2081 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#007759">
+<title>GreenWay · India · Practice</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgZmlsbD0iIzAwNzc1OSIgcng9IjE4Ii8+CjxwYXRoIGZpbGw9IndoaXRlIiBkPSJNMTQgMjhoMTJWMTZoMTJ2MTJoMTJ2MTBIMzh2MTJIMjZWMzhIMTRaIi8+CjxwYXRoIGQ9Ik04IDM0aDEzbDUtOSA3IDE3IDUtMTBoMTgiIHN0cm9rZT0iIzAwNzc1OSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjQiLz4KPC9zdmc+Cg==">
+<link rel="apple-touch-icon" href="./assets/192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<style>:root{--ink:#172b32;--grey:#586970;--line:#dee5e3;--green:#007657;--pale:#e6f6ef;--shadow:0 8px 34px #153d3520,0 1px 4px #1938340c;--pad:clamp(18px,2.4vw,40px);--side:clamp(360px,32vw,408px);font:16px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);background:#f7faf9}
+*{box-sizing:border-box}
+body,h1,h2,p,ol,button{margin:0}
+button,input,select{font:inherit;color:inherit;accent-color:var(--green)}
+button,.pick,.staticloc{display:flex;align-items:center;justify-content:center;gap:9px;font-size:.94rem;font-weight:600;min-height:46px;background:white;border:none;border-radius:13px;padding:8px 13px;text-align:center}
+button,select{cursor:pointer;touch-action:manipulation}
+button{transition:background-color .15s,transform .15s}
+button:active{transform:scale(.975)}
+button:focus-visible,.pick:focus-within,input:focus-visible{outline:3px solid #376eca;outline-offset:2px}
+button svg, .pick svg{flex:none}
+.pick{position:relative;cursor:pointer}
+.pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+.brand,header,.tools,nav,.ribbon,footer,.badge{display:flex;align-items:center}
+header{padding:0 var(--pad);position:relative;height:76px;justify-content:space-between;background:white;z-index:3;box-shadow:0 1px 6px #16362e0f}
+.brand{font-size:1.45rem;font-weight:780;letter-spacing:-1px;gap:10px}
+nav{gap:5px;position:absolute;left:50%;transform:translateX(-50%)}
+nav button{padding:10px 18px}
+nav .selected,.soft,.icon.active{background:var(--pale);color:var(--green)}
+.plain{color:var(--grey);background:transparent}
+.role{border:1px solid var(--line);padding:6px 12px 6px 7px}
+.role i{display:grid;place-items:center;width:32px;height:32px;background:var(--pale);color:var(--green);border-radius:50%}
+.tools{gap:8px}
+main{height:calc(100dvh - 76px);position:relative;overflow:hidden}
+#sheet{position:absolute;top:var(--pad);left:var(--pad);width:var(--side);max-height:calc(100% - 2 * var(--pad));overflow:auto;scrollbar-width:thin;background:white;border-radius:25px;box-shadow:var(--shadow);padding:25px 25px 19px;outline:none;overflow-wrap:anywhere}
+.full #sheet{display:none}
+h1{font-size:1.8rem;line-height:1.17;text-wrap:balance}
+:lang(en) h1{letter-spacing:-1px}
+h2{font-size:1.12rem;line-height:1.3;margin:24px 0 12px}
+p,small{color:var(--grey);line-height:1.46}
+small{font-size:.8rem;font-weight:500;display:block}
+p{font-size:.95rem;margin:8px 0 19px}
+.ribbon{gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.ribbon small{font-size:.78rem}
+.badge{background:#fff2d6;color:#87530a;gap:6px;border-radius:99px;padding:5px 10px;font-size:.74rem;font-weight:650}
+.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:#e69b24}
+footer{justify-content:center;gap:8px;color:#53666a;font-size:.81rem;padding-top:18px;text-align:center}
+footer svg{flex:none}
+@media(hover:hover){button:hover,.pick:hover{background:#f0f5f3}.primary:hover{background:#005940}}
+@media(max-width:950px){nav{position:static;transform:none}nav button{padding:8px}.role span{display:none}}
+@media(max-width:760px){
+ header{height:auto;min-height:62px;padding:8px 16px;padding-top:max(8px,env(safe-area-inset-top));flex-wrap:wrap;gap:4px}
+ .brand{font-size:1.22rem;gap:7px}.brand img{width:31px;height:31px}
+ .tools{gap:3px}.lang,.role{padding:4px 6px;gap:5px}.role{border:none}.role i{width:30px;height:30px}
+ nav{order:3;background:white;position:fixed;bottom:0;left:0;right:0;border-top:1px solid #eaf0ed;justify-content:center;padding:5px 16px max(5px,env(safe-area-inset-bottom))}
+ nav button{width:50%;font-size:.88rem}
+ main{height:auto;overflow:visible;padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+ #sheet{position:relative;top:auto;left:auto;width:100%;max-height:none;min-height:40svh;margin-top:-18px;border-radius:22px 22px 0 0;padding:16px 20px 18px;box-shadow:0 -5px 14px #193c360c}
+ .ribbon{margin-bottom:12px;gap:8px}.ribbon small{font-size:.74rem}
+ h1{font-size:1.52rem}.sub{margin:5px 0 13px;font-size:.89rem}footer{padding-top:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+form input{display:block;width:100%;margin:6px 0 18px;border:1px solid #a1b9b3;border-radius:10px;padding:11px}
+form code{overflow-wrap:anywhere}
+.entry{display:grid;grid-template-columns:1fr 1fr;min-height:100svh;background:white}
+.entryArt{position:relative;overflow:hidden}
+.entryArt svg{position:absolute;width:100%;height:100%}
+.entry form{width:min(100%,450px);padding:32px;margin:auto}
+.entry .badge{display:inline-flex;margin:36px 0 14px}
+.entry form input,.navigation input{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#f9fbfa}
+.entry label{font-weight:600;font-size:.9rem}
+.entry input{font-weight:400;font-size:1rem}
+#google,.entry details,.navigation{font-size:.86rem;color:var(--grey);margin-top:17px}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+.ops{background:#f2f8f5;border-radius:14px;padding:10px;margin-top:14px}
+.ops .pick{justify-content:space-between}
+.entry [role=alert]{color:#a43434}
+@media(max-width:760px){.entry{display:block}.entryArt{height:22svh}.entry form{padding:22px}.entry .badge{margin:18px 0 12px}}
+.entry [hidden]{display:none}
+.entry .modes{display:flex;background:#edf3f1;border-radius:14px;padding:4px;margin:20px 0}
+.modes button{flex:1;background:transparent;color:var(--grey);font-size:.9rem;padding:6px}
+.modes button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 2px 6px #153d3514}
+.entry small{margin-top:9px}.entry .badge{margin-top:19px}
+.queue{padding:14px;background:#f5f8f7;border-radius:15px;margin-bottom:18px;max-height:220px;overflow:auto}
+.queue button{font-size:.85rem}
+.studioLink{display:block;background:var(--pale);color:#006349;padding:15px;border-radius:13px;margin-top:12px;text-decoration:none;font-weight:600}
+.entryArt{margin:16px;border-radius:25px;background:#e0ede8}
+.entryCaption{position:absolute;bottom:28px;left:28px;right:28px;display:flex;flex-direction:column;align-items:flex-start;background:#083e35ed;color:white;padding:25px 28px;border-radius:19px;box-shadow:var(--shadow)}
+.entryCaption strong{font-size:1.55rem;letter-spacing:-.7px}
+.entryCaption span{color:#cef1e4;font-size:.94rem}
+.entry form{width:min(100%,490px)}
+.entry #submit{width:100%;margin:4px 0}
+.entry #submit:disabled{opacity:.65}
+.entry #help{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+.entry [role=alert]:empty,.entry #google:empty{display:none}
+.entry .badge{margin:28px 0 12px}
+@media(max-width:760px){.entryArt{display:none}.entry form{padding:32px 23px}.entry{min-height:100dvh}}
+.accountLabel{margin:3px 0 12px;overflow-wrap:anywhere}
+</style>
+<style>.map{position:absolute;inset:0;background:#e5eee5;overflow:hidden;--inset:calc(var(--side) + var(--pad) * 2)}
+#art{display:block;width:100%;height:100%;position:absolute;left:0;cursor:grab;user-select:none}
+#art:active{cursor:grabbing}
+.area{letter-spacing:1px}
+.pinbar,.maptop,.zooms,.legend,.mapnote{position:absolute;display:flex;align-items:center}
+.pinbar{top:var(--pad);left:var(--inset)}
+.pinbar svg:first-child{color:var(--green)}
+.pinbar>*{font-size:.9rem;min-height:44px}
+.map .icon{width:46px;padding:0}
+.maptop{top:var(--pad);right:var(--pad);gap:8px}
+.zooms{right:var(--pad);bottom:56px;background:white;border-radius:14px;flex-direction:column;overflow:hidden}
+.zooms button{border-radius:0}.zooms button+button{border-top:1px solid var(--line)}
+.legend,.zooms,.maptop button,.pinbar>*{box-shadow:0 2px 12px #19393a16,0 1px 3px #1736380f}
+.legend{gap:14px;background:#fffffff5;bottom:var(--pad);left:var(--inset);padding:11px 14px;border-radius:12px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600}
+.legend span:before{content:"";width:15px;height:4px;border-radius:3px;background:#008364}
+.legend span:nth-child(2):before{background:#f6aa3a}.legend span:nth-child(3):before{background:#f3725e}
+.mapnote{bottom:0;right:0;background:#ffffffd9;padding:1px 6px;font-size:.67rem}
+.full .map{--inset:var(--pad)}.full #art{touch-action:none;width:100%}
+@media(max-width:760px){
+ .map{--inset:12px;position:relative;height:clamp(248px,36svh,390px)}
+ #art{width:100%}.maptop,.pinbar{top:10px}.maptop{right:12px;gap:6px}
+ .pinbar>*{min-height:42px;padding:8px 10px;font-size:.84rem}
+ .map .icon{min-height:44px;width:44px}
+ .zooms,.legend{display:none}.mapnote{bottom:21px}
+ .full .map{height:calc(100svh - 128px);min-height:300px}
+ .full .zooms,.full .legend{display:flex}.full .zooms{bottom:68px}.full .legend{bottom:24px}
+ .full .mapnote{bottom:0}
+}
+@media(max-width:760px){
+ #art text{font-size:21px}
+ #art .area text{font-size:17px}
+ main:not(.full) #art .area{display:none}
+}
+@media(min-width:761px) and (max-width:1010px){
+ .maptop{gap:4px}
+ .maptop button{width:42px}
+ .pinbar>*{max-width:175px}
+}
+#geoCanvas{position:absolute;inset:0 0 0 var(--inset);overflow:hidden;touch-action:none;cursor:grab;user-select:none;background-color:#edf3f1;background-image:linear-gradient(#d7e5df 1px,transparent 1px),linear-gradient(90deg,#d7e5df 1px,transparent 1px);background-size:36px 36px}
+.full #geoCanvas{left:0}
+#geoCanvas img,#geoCanvas svg{position:absolute;pointer-events:none}
+#geoCanvas img{width:256px;height:256px}
+.geoPoint{position:absolute;transform:translate(-50%,-50%);background:#00674c;border:2px solid white;border-radius:50%;box-shadow:0 1px 5px #183e4070;color:white;font-weight:700;font-size:13px;width:27px;height:27px;display:grid;place-items:center}
+.geoPoint.here{background:#225dd7;box-shadow:0 0 0 7px #2262df32}
+.geoPoint.warn{background:#ad4011;box-shadow:0 0 0 13px #ee721934}
+.geoNote{position:absolute;bottom:0;right:0;font-size:11px;padding:4px 8px;background:#fffffff5}
+.geoNote a{color:#085641}.geo .pinbar{margin-left:10px}
+@media(max-width:760px){#geoCanvas{left:0}.geo .zooms{display:flex;bottom:48px}.geo .zooms .icon{min-height:36px;width:36px}.geoNote{bottom:18px}.full .geoNote{bottom:0}.geo .pinbar{margin-left:0}}
+</style>
+<style>.vehicles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vehicles button{min-width:0;position:relative;border:1.4px solid var(--line);padding:16px 5px 12px;flex-direction:column;gap:4px;border-radius:16px}
+.vehicles i{position:absolute;right:9px;top:9px;width:17px;height:17px;border-radius:50%;border:1px solid #cad6d2;color:white;display:grid;place-items:center}
+.vehicles i svg{stroke-width:3}
+.vehicles button[aria-pressed=true]{background:#effaf5;color:#00684d;border-color:var(--green);box-shadow:inset 0 0 0 .8px var(--green)}
+.vehicles button[aria-pressed=true] i{background:var(--green);border-color:var(--green)}
+.vehicle{width:71%;max-width:100px;margin:4px 0 0;overflow:visible}
+strong{font-weight:620}
+.stops{margin:20px 0;border:1px solid var(--line);border-radius:16px;position:relative}
+.stops:after{content:"";position:absolute;pointer-events:none;left:23px;top:calc(25% + 12px);height:calc(50% - 24px);border-left:2px dotted #bbcbc7}
+.stops .pick{padding:12px 15px;gap:14px;text-align:left;justify-content:flex-start}
+.stops .pick>svg{margin-left:auto;color:#667676}
+.stops .pick+.pick:before{content:"";position:absolute;top:0;left:47px;right:16px;border-top:1px solid #e4ebe8}
+.endpoint{display:grid;place-items:center;flex:none;width:19px;height:19px;border-radius:6px}
+.endpoint.from b{background:#3374de;border:3px solid white;border-radius:50%;width:14px;height:14px;box-shadow:0 0 0 2px #3578e470}
+.endpoint.to{background:#dc4750;color:white}.endpoint.to svg{stroke-width:3}
+.primary,.secondary,.soft,.cancel{width:100%;min-height:50px;font-size:1rem;margin-top:10px}
+.primary{background:var(--green);color:white;min-height:54px;box-shadow:0 4px 8px #00654816}
+.secondary{border:1px solid var(--line)}
+.cancel{font-size:.87rem;min-height:40px}.danger{background:#aa3636}
+.empty{text-align:center;padding:28px 0}.empty>svg{color:var(--green);margin-bottom:12px}
+.meta{color:var(--green);font-weight:650;font-size:.85rem;margin-bottom:7px}
+.progress{height:5px;border-radius:20px;background:#e7edeb;overflow:hidden;margin-bottom:15px}
+.progress b{display:block;height:100%;background:#009568}
+ol{padding:0;margin:14px 0}
+li,.row,.record{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+li i{width:26px;height:26px;border-radius:50%;font-weight:600;display:grid;place-items:center;background:#edf1ef;color:var(--grey);font-style:normal;flex:none}
+li span{font-size:.8rem;color:var(--grey);text-align:right;margin-left:auto;max-width:45%}
+.current i,.past i{background:var(--pale);color:var(--green)}
+.current i{background:var(--green);color:#fff}.current span{color:var(--green);font-weight:bold}
+.controls{display:flex;gap:9px;flex-wrap:wrap}.controls button{width:auto;flex:1 1 auto;min-height:48px;font-size:.91rem}
+.rolehint{margin:14px 0 0;color:var(--grey);font-size:.82rem}
+.review{display:flex;align-items:center;gap:6px;padding-top:10px}
+.review input{width:20px;height:20px}
+.warning{background:#fff5da;color:#744400;padding:12px 14px;font-size:.9rem;border-radius:12px}
+.row{text-align:left;justify-content:flex-start;width:100%;border-radius:0}.row svg:last-child{margin-left:auto}.row svg:first-child{color:var(--green)}
+.record time{font-size:.8rem;color:var(--grey)}.return{padding-left:0}
+@media(max-width:760px){.vehicles button{padding:10px 4px 8px;font-size:.88rem;gap:2px}.vehicle{max-width:88px}.stops{margin:13px 0}.stops .pick{padding-block:9px}.primary{min-height:50px}}
+.pick.priority{border:1px solid var(--line);margin-top:12px;justify-content:space-between}
+.deskTitle{font-size:.82rem;font-weight:680;letter-spacing:.06em;color:#00674f;text-transform:uppercase;margin:12px 0}
+.deskTitle+button{margin-bottom:14px}
+</style>
+<style>#helpBar{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 12px;background:#fff4f1;color:#832c27;font-size:.89rem;font-weight:650;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+#helpBar a,#locationHelp a,#helpBar button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 15px;border-radius:12px;background:#ac2926;color:white;font-weight:700;text-decoration:none}
+#helpBar button{background:white;color:#832c27;border:1px solid #efc9c2}
+#helpBar select{font-size:.9rem;border:0;color:#623b39;background:transparent;min-height:44px;max-width:96px}
+#locationHelp{border:0;border-radius:24px;width:min(440px,94vw);padding:24px;max-height:90dvh;color:var(--ink);box-shadow:var(--shadow)}
+#locationHelp::backdrop{background:#0f2829a8}
+#locationHelp h2{margin:14px 0}
+#locationHelp .phrase{background:#eff7f4;color:#174c43;font-size:1.05rem;border-radius:15px;padding:15px}
+#locationHelp #closeHelp{margin-left:auto;padding:0 8px;min-height:36px;color:var(--grey)}
+#locationHelp a{width:100%;margin-bottom:8px}
+#locationHelp [role=status]:not(:empty){margin-top:14px;color:#435557;font-size:.9rem}
+#locationHelp strong{display:block;font-size:1.26rem;user-select:all;font-variant-numeric:tabular-nums;color:var(--ink)}
+#locationHelp [hidden]{display:none}
+#helpBar a:focus-visible,#locationHelp a:focus-visible{outline:3px solid #376eca;outline-offset:2px}
+@media(min-width:761px){#helpBar~#root main{height:calc(100dvh - 132px)}}
+@media(max-width:760px){#helpBar>span{display:none}#helpBar{gap:6px;padding:5px;justify-content:space-evenly}#helpBar button,#helpBar a{padding:6px 10px;font-size:.9rem}#helpBar~#root .full .map{height:calc(100svh - 182px)}}
+@media(max-width:390px){#helpBar svg{display:none}#helpBar select{max-width:76px}}
+</style>
+<body><aside id="helpBar"><a href="tel:112">Real emergency in India? Call 112</a></aside>
+<dialog id="locationHelp" aria-labelledby="helpTitle"></dialog><div id="root"></div><noscript>GreenWay is a simulation. Enable JavaScript to practise.</noscript>
+<script>(() => {
+  // app/core/inbox.js
+  function nextDuty(role, selected, s) {
+    if (role !== "officer" || s.trip) return null;
+    const id = s.queue?.[0]?.id;
+    return id && id !== selected ? id : null;
+  }
+
+  // app/ui/icons.js
+  var paths = {
+    arrow: "M4 12h16m-6-6 6 6-6 6",
+    back: "M20 12H4m6-6-6 6 6 6",
+    down: "m6 9 6 6 6-6",
+    clock: "M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2",
+    map: "m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15",
+    user: "M5 21v-2a7 6 0 0 1 14 0v2M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0",
+    officer: "M12 2 3 6v6q1 6 9 10 8-4 9-10V6zM8 12l3 3 5-6",
+    desk: "M3 4h18v12H3zM8 20h8m-4-4v4M6 11h3l2-4 3 6 2-3h2",
+    globe: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-8 10 0 20 8-10 0-20",
+    cross: "M6 6l12 12M6 18 18 6",
+    plus: "M5 12h14M12 5v14",
+    minus: "M5 12h14",
+    pin: "M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+    center: "M12 2v3m0 14v3M2 12h3m14 0h3M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M11 12h2",
+    layers: "m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5",
+    check: "m5 12 5 5L20 7",
+    info: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.3",
+    play: "M7 4v16l13-8z",
+    pause: "M8 5v14M16 5v14",
+    next: "M4 5v14l10-7zM19 5v14",
+    phone: "M4 3h5l2 5-3 2q2 4 6 6l2-3 5 2v5c-8 3-20-9-17-17Z",
+    expand: "M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6",
+    flag: "M5 21V4q4-2 7 0t7 0v9q-4 2-7 0t-7 0"
+  };
+  function ico(key2, size = 20) {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key2]}"/></svg>`;
+  }
+
+  // app/locales/en.js
+  var en_default = {
+    stuck: "Stuck in traffic",
+    reportDelay: "Report traffic delay to practice team",
+    moving: "Moving again",
+    seen: "Acknowledge delay",
+    pendingDelay: "Waiting for the practice team to acknowledge.",
+    delaySeen: "Practice team acknowledged the delay.",
+    waiting: "No practice officer assigned yet. Your request is queued.",
+    publish: "Post advisory",
+    withdraw: "Withdraw advisory",
+    changeLead: "Duty updated",
+    pair: "Two requests, one officer",
+    pairStart: "Both requests have medium priority. Choose the first duty for T-12.",
+    pairEscalate: "The other case is now critical. Keep the first duty covered and arrange relief.",
+    pairDone: "Both duties have separate officers. The first assignment stayed in place.",
+    repeat: "Try again",
+    limit: "Practice limit reached. End this trip to start again.",
+    passed: "Passed",
+    cancel: "End trip",
+    priority: "Practice priority",
+    medium: "Medium",
+    high: "High",
+    critical: "Critical",
+    sharedHistory: "Up to 20 trips are saved in this practice room.",
+    language: "Language",
+    role: "View as",
+    passenger: "Passenger",
+    officer: "Officer",
+    desk: "Control room",
+    brand: "GreenWay",
+    practice: "Simulation",
+    trip: "Journey",
+    history: "History",
+    heading: "Traffic assistance",
+    sub: "Choose a vehicle and a sample hospital trip.",
+    choose: "Vehicle",
+    car: "Private car",
+    ambulance: "Ambulance",
+    from: "Starting point",
+    to: "Destination",
+    start: "Start practice trip",
+    city: "Sample area",
+    blr: "Bengaluru",
+    ncr: "Delhi NCR",
+    rural: "Outside coverage",
+    unsupported: "Traffic assistance is unavailable in this example.",
+    disclaimer: "Practice only. No help will be sent.",
+    emergency: "For a real emergency, call 112.",
+    origins: ["Market Circle", "South End"],
+    ends: ["City Hospital", "North Hospital"],
+    stops: ["Park Road", "Central Sq", "Lake Road"],
+    park: "City Park",
+    west: "West End",
+    north: "North Gate",
+    south: "Old Town",
+    lake: "Lake",
+    traffic: "Traffic",
+    slow: "Slow",
+    busy: "Heavy",
+    route: "Trip",
+    hide: "Hide traffic",
+    show: "Show traffic",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
+    reset: "Fit trip",
+    expand: "Expand map",
+    close: "Close",
+    map: "Illustrative map",
+    sample: "Sample trip",
+    junction: "Junction",
+    min: "min",
+    spare: "Time to spare",
+    unit: "Unit",
+    owner: "Desk",
+    pending: "Pending",
+    received: "Request received",
+    assigned: "Officer assigned",
+    enroute: "Officer en route",
+    onsite: "Officer at junction",
+    blocked: "Exit blocked",
+    ready: "Junction ready",
+    uncovered: "No officer in reach",
+    handover: "Handover pending",
+    gate: "At hospital entrance",
+    report: "Arrival confirmed",
+    complete: "Report submitted",
+    cancelled: "Trip cancelled",
+    assign: "Assign officers",
+    depart: "Acknowledge duty",
+    arrive: "Confirm on site",
+    clear: "Confirm exit clear",
+    pass: "Confirm passage",
+    accept: "Accept handover",
+    finish: "Confirm arrival",
+    submit: "Submit report",
+    resolve: "Exit reopened",
+    backup: "Add relief officer",
+    obstacle: "Officer unavailable",
+    block: "Exit blocked",
+    timeout: "Missed acknowledgment",
+    review: "Flag for supervisor review",
+    wait: "Current action belongs to",
+    auto: "Play simulation",
+    pause: "Pause",
+    next: "Next step",
+    jump: "Switch to",
+    stop: "End practice trip",
+    confirm: "End this practice trip?",
+    yes: "End trip",
+    no: "Keep trip",
+    events: "Timeline",
+    newTrip: "New practice trip",
+    empty: "No past trips",
+    emptyText: "Completed and cancelled practice trips will appear here.",
+    clearHistory: "Clear history",
+    confirmHistory: "Delete practice history?",
+    delete: "Delete",
+    back: "Back",
+    reviewed: "Review requested",
+    historySub: "The last 20 practice trips are kept on this device.",
+    idle: "No active journey",
+    idleText: "Create a practice journey in Passenger view.",
+    deskNote: "Changing the role pauses playback.",
+    gap: "The desk must arrange relief.",
+    estimated: "Predicted margins only",
+    live: "Playing",
+    manual: "Paused",
+    completeText: "Practice journey saved to history.",
+    safe: "No real dispatch or signal control.",
+    versionError: "The trip changed. Check the latest status.",
+    offline: "Session only. Changes may not persist.",
+    serviceLost: "Connection lost. Updates may be out of date. Reconnecting…",
+    noCase: "Start a trip first.",
+    crossing: "Next desk",
+    same: "Current desk stays responsible.",
+    languageLabel: "EN",
+    help: "Choose a role to practise its actions. Playback can run the other roles for you.",
+    summary: "Trip summary",
+    resume: "Resume",
+    exitCheck: "Waiting for an exit check.",
+    steps: "Junctions passed",
+    noCoverage: "No practice intake here. Choose another area."
+  };
+
+  // app/locales/hi.js
+  var hi_default = {
+    stuck: "ट्रैफ़िक में फँसे हैं",
+    reportDelay: "अभ्यास टीम को जाम की सूचना दें",
+    moving: "फिर से चल रहे हैं",
+    seen: "सूचना की पुष्टि करें",
+    pendingDelay: "अभ्यास टीम की पुष्टि का इंतज़ार है।",
+    delaySeen: "अभ्यास टीम ने सूचना देख ली है।",
+    waiting: "अभी अधिकारी नहीं मिला है। अनुरोध कतार में है।",
+    publish: "सूचना जारी करें",
+    withdraw: "सूचना हटाएँ",
+    changeLead: "ड्यूटी बदली गई",
+    pair: "दो अनुरोध, एक अधिकारी",
+    pairStart: "दोनों की प्राथमिकता मध्यम है। T-12 की पहली ड्यूटी चुनें।",
+    pairEscalate: "दूसरा मामला अब अत्यावश्यक है। पहली ड्यूटी जारी रखें और अतिरिक्त अधिकारी बुलाएँ।",
+    pairDone: "दोनों ड्यूटी पर अलग अधिकारी हैं। पहली ड्यूटी नहीं बदली।",
+    repeat: "फिर से प्रयास करें",
+    limit: "अभ्यास सीमा पूरी हुई। फिर शुरू करने के लिए यात्रा समाप्त करें।",
+    passed: "पार किया",
+    cancel: "यात्रा समाप्त",
+    priority: "अभ्यास की प्राथमिकता",
+    medium: "मध्यम",
+    high: "उच्च",
+    critical: "अत्यावश्यक",
+    sharedHistory: "इस अभ्यास कक्ष में 20 यात्राएँ तक सहेजी जाती हैं।",
+    language: "भाषा",
+    role: "भूमिका",
+    passenger: "यात्री",
+    officer: "अधिकारी",
+    desk: "नियंत्रण कक्ष",
+    brand: "GreenWay",
+    practice: "अभ्यास",
+    trip: "यात्रा",
+    history: "इतिहास",
+    heading: "यातायात सहायता",
+    sub: "अभ्यास के लिए वाहन और अस्पताल चुनें।",
+    choose: "वाहन",
+    car: "निजी कार",
+    ambulance: "एम्बुलेंस",
+    from: "शुरुआत",
+    to: "गंतव्य",
+    start: "अभ्यास शुरू करें",
+    city: "नमूना क्षेत्र",
+    blr: "बेंगलुरु",
+    ncr: "दिल्ली एनसीआर",
+    rural: "सेवा क्षेत्र से बाहर",
+    unsupported: "इस उदाहरण में यातायात सहायता उपलब्ध नहीं है।",
+    disclaimer: "केवल अभ्यास। मदद नहीं भेजी जाएगी।",
+    emergency: "वास्तविक आपात स्थिति में 112 पर कॉल करें।",
+    origins: ["बाज़ार चौक", "दक्षिण छोर"],
+    ends: ["सिटी अस्पताल", "उत्तर अस्पताल"],
+    stops: ["पार्क रोड", "मुख्य चौक", "झील मार्ग"],
+    park: "नगर पार्क",
+    west: "पश्चिम",
+    north: "उत्तर द्वार",
+    south: "पुराना शहर",
+    lake: "झील",
+    traffic: "यातायात",
+    slow: "धीमा",
+    busy: "जाम",
+    route: "यात्रा",
+    hide: "यातायात छिपाएँ",
+    show: "यातायात दिखाएँ",
+    zoomIn: "बड़ा करें",
+    zoomOut: "छोटा करें",
+    reset: "पूरा मार्ग",
+    expand: "नक्शा खोलें",
+    close: "बंद करें",
+    map: "नमूना नक्शा",
+    sample: "नमूना यात्रा",
+    junction: "चौराहा",
+    min: "मि",
+    spare: "अतिरिक्त समय",
+    unit: "इकाई",
+    owner: "कक्ष",
+    pending: "लंबित",
+    received: "अनुरोध मिला",
+    assigned: "अधिकारी तैनात",
+    enroute: "अधिकारी रास्ते में हैं",
+    onsite: "अधिकारी चौराहे पर हैं",
+    blocked: "निकास बंद है",
+    ready: "चौराहा तैयार",
+    uncovered: "कोई अधिकारी समय पर नहीं पहुँच सकता",
+    handover: "हस्तांतरण लंबित",
+    gate: "अस्पताल का प्रवेश द्वार",
+    report: "आगमन की पुष्टि हुई",
+    complete: "रिपोर्ट जमा हुई",
+    cancelled: "यात्रा रद्द हुई",
+    assign: "अधिकारी तैनात करें",
+    depart: "ड्यूटी की पुष्टि करें",
+    arrive: "पहुँचने की पुष्टि करें",
+    clear: "निकास खुला है",
+    pass: "वाहन निकल गया",
+    accept: "कार्यभार लें",
+    finish: "आगमन की पुष्टि करें",
+    submit: "रिपोर्ट जमा करें",
+    resolve: "निकास फिर खुला",
+    backup: "सहायक अधिकारी जोड़ें",
+    obstacle: "अधिकारी अनुपलब्ध",
+    block: "निकास बंद है",
+    timeout: "पुष्टि नहीं मिली",
+    review: "पर्यवेक्षक की समीक्षा के लिए भेजें",
+    wait: "अगला कार्य",
+    auto: "अभ्यास चलाएँ",
+    pause: "रोकें",
+    next: "अगला कदम",
+    jump: "भूमिका बदलें",
+    stop: "अभ्यास समाप्त करें",
+    confirm: "अभ्यास समाप्त करें?",
+    yes: "समाप्त करें",
+    no: "जारी रखें",
+    events: "घटनाक्रम",
+    newTrip: "नया अभ्यास",
+    empty: "कोई पुरानी यात्रा नहीं",
+    emptyText: "पूरी और रद्द की गई यात्राएँ यहाँ दिखेंगी।",
+    clearHistory: "इतिहास मिटाएँ",
+    confirmHistory: "अभ्यास इतिहास मिटाएँ?",
+    delete: "मिटाएँ",
+    back: "वापस",
+    reviewed: "समीक्षा का अनुरोध",
+    historySub: "इस डिवाइस पर पिछले 20 अभ्यास रखे जाते हैं।",
+    idle: "अभी यात्रा नहीं है",
+    idleText: "यात्री की भूमिका में अभ्यास शुरू करें।",
+    deskNote: "भूमिका बदलने पर अभ्यास रुक जाता है।",
+    gap: "नियंत्रण कक्ष को मदद भेजनी होगी।",
+    estimated: "समय केवल अनुमानित है",
+    live: "चल रहा है",
+    manual: "रुका हुआ",
+    completeText: "अभ्यास इतिहास में सहेजा गया।",
+    safe: "असली सहायता या सिग्नल नियंत्रण नहीं।",
+    versionError: "यात्रा बदल गई है। नई स्थिति देखें।",
+    offline: "बदलाव शायद न सहेजे जाएँ।",
+    serviceLost: "कनेक्शन टूटा। जानकारी पुरानी हो सकती है। फिर जुड़ रहे हैं…",
+    noCase: "पहले यात्रा शुरू करें।",
+    crossing: "अगला कक्ष",
+    same: "वर्तमान कक्ष अभी ज़िम्मेदार है।",
+    languageLabel: "हिंदी",
+    help: "अभ्यास के लिए भूमिका चुनें। बाकी काम अपने आप चल सकते हैं।",
+    summary: "यात्रा सारांश",
+    resume: "जारी रखें",
+    exitCheck: "निकास की जाँच बाकी है।",
+    steps: "चौराहे पार किए",
+    noCoverage: "यहाँ अभ्यास उपलब्ध नहीं है। दूसरा क्षेत्र चुनें।"
+  };
+
+  // app/locales/kn.js
+  var kn_default = {
+    stuck: "ಸಂಚಾರದಲ್ಲಿ ಸಿಲುಕಿದ್ದೇವೆ",
+    reportDelay: "ಅಭ್ಯಾಸ ತಂಡಕ್ಕೆ ವಿಳಂಬ ತಿಳಿಸಿ",
+    moving: "ಮತ್ತೆ ಚಲಿಸುತ್ತಿದ್ದೇವೆ",
+    seen: "ವಿಳಂಬದ ಮಾಹಿತಿ ಸ್ವೀಕರಿಸಿ",
+    pendingDelay: "ಅಭ್ಯಾಸ ತಂಡದ ದೃಢೀಕರಣಕ್ಕಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ.",
+    delaySeen: "ಅಭ್ಯಾಸ ತಂಡವು ವಿಳಂಬದ ಮಾಹಿತಿ ಸ್ವೀಕರಿಸಿದೆ.",
+    waiting: "ಇನ್ನೂ ಅಧಿಕಾರಿ ನಿಯೋಜನೆಯಾಗಿಲ್ಲ. ನಿಮ್ಮ ವಿನಂತಿ ಸರದಿಯಲ್ಲಿದೆ.",
+    publish: "ಸೂಚನೆ ಪ್ರಕಟಿಸಿ",
+    withdraw: "ಸೂಚನೆ ಹಿಂಪಡೆಯಿರಿ",
+    changeLead: "ಕರ್ತವ್ಯ ಬದಲಾಗಿದೆ",
+    pair: "ಎರಡು ವಿನಂತಿಗಳು, ಒಬ್ಬ ಅಧಿಕಾರಿ",
+    pairStart: "ಎರಡಕ್ಕೂ ಮಧ್ಯಮ ಆದ್ಯತೆ ಇದೆ. T-12 ಗೆ ಮೊದಲ ಕರ್ತವ್ಯ ಆಯ್ಕೆಮಾಡಿ.",
+    pairEscalate: "ಇನ್ನೊಂದು ಪ್ರಕರಣ ಈಗ ಅತ್ಯಂತ ತುರ್ತಾಗಿದೆ. ಮೊದಲ ಕರ್ತವ್ಯವನ್ನು ಉಳಿಸಿ ಹೆಚ್ಚುವರಿ ಅಧಿಕಾರಿಯನ್ನು ಕರೆಸಿ.",
+    pairDone: "ಎರಡೂ ಕರ್ತವ್ಯಗಳಿಗೆ ಪ್ರತ್ಯೇಕ ಅಧಿಕಾರಿಗಳಿದ್ದಾರೆ. ಮೊದಲ ನಿಯೋಜನೆ ಬದಲಾಗಿಲ್ಲ.",
+    repeat: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+    limit: "ಅಭ್ಯಾಸದ ಮಿತಿ ತಲುಪಿದೆ. ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಲು ಪ್ರಯಾಣ ಮುಗಿಸಿ.",
+    passed: "ದಾಟಿದೆ",
+    cancel: "ಪ್ರಯಾಣ ಮುಗಿಸಿ",
+    priority: "ಅಭ್ಯಾಸದ ಆದ್ಯತೆ",
+    medium: "ಮಧ್ಯಮ",
+    high: "ಹೆಚ್ಚು",
+    critical: "ಅತ್ಯಂತ ತುರ್ತು",
+    sharedHistory: "ಈ ಅಭ್ಯಾಸ ಕೊಠಡಿಯಲ್ಲಿ 20 ಪ್ರಯಾಣಗಳವರೆಗೆ ಉಳಿಸಲಾಗುತ್ತದೆ.",
+    language: "ಭಾಷೆ",
+    role: "ಪಾತ್ರ",
+    passenger: "ಪ್ರಯಾಣಿಕ",
+    officer: "ಅಧಿಕಾರಿ",
+    desk: "ನಿಯಂತ್ರಣ ಕೊಠಡಿ",
+    brand: "GreenWay",
+    practice: "ಅಭ್ಯಾಸ",
+    trip: "ಪ್ರಯಾಣ",
+    history: "ಇತಿಹಾಸ",
+    heading: "ಸಂಚಾರ ನೆರವು",
+    sub: "ಅಭ್ಯಾಸಕ್ಕಾಗಿ ವಾಹನ ಮತ್ತು ಆಸ್ಪತ್ರೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    choose: "ವಾಹನ",
+    car: "ಖಾಸಗಿ ಕಾರು",
+    ambulance: "ಆಂಬುಲೆನ್ಸ್",
+    from: "ಆರಂಭ",
+    to: "ಗಮ್ಯಸ್ಥಾನ",
+    start: "ಅಭ್ಯಾಸ ಆರಂಭಿಸಿ",
+    city: "ಮಾದರಿ ಪ್ರದೇಶ",
+    blr: "ಬೆಂಗಳೂರು",
+    ncr: "ದೆಹಲಿ ಎನ್‌ಸಿಆರ್",
+    rural: "ಸೇವಾ ವ್ಯಾಪ್ತಿಯ ಹೊರಗೆ",
+    unsupported: "ಈ ಉದಾಹರಣೆಯಲ್ಲಿ ಸಂಚಾರ ನೆರವು ಲಭ್ಯವಿಲ್ಲ.",
+    disclaimer: "ಅಭ್ಯಾಸ ಮಾತ್ರ. ಸಹಾಯ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",
+    emergency: "ನಿಜವಾದ ತುರ್ತು ಪರಿಸ್ಥಿತಿಯಲ್ಲಿ 112ಕ್ಕೆ ಕರೆ ಮಾಡಿ.",
+    origins: ["ಮಾರುಕಟ್ಟೆ ವೃತ್ತ", "ದಕ್ಷಿಣ ತುದಿ"],
+    ends: ["ನಗರ ಆಸ್ಪತ್ರೆ", "ಉತ್ತರ ಆಸ್ಪತ್ರೆ"],
+    stops: ["ಉದ್ಯಾನ ರಸ್ತೆ", "ಮುಖ್ಯ ವೃತ್ತ", "ಕೆರೆ ರಸ್ತೆ"],
+    park: "ನಗರ ಉದ್ಯಾನ",
+    west: "ಪಶ್ಚಿಮ",
+    north: "ಉತ್ತರ ದ್ವಾರ",
+    south: "ಹಳೆಯ ನಗರ",
+    lake: "ಕೆರೆ",
+    traffic: "ಸಂಚಾರ",
+    slow: "ನಿಧಾನ",
+    busy: "ದಟ್ಟಣೆ",
+    route: "ಪ್ರಯಾಣ",
+    hide: "ಸಂಚಾರ ಮರೆಮಾಡಿ",
+    show: "ಸಂಚಾರ ತೋರಿಸಿ",
+    zoomIn: "ಹಿಗ್ಗಿಸಿ",
+    zoomOut: "ಕುಗ್ಗಿಸಿ",
+    reset: "ಪೂರ್ಣ ಮಾರ್ಗ",
+    expand: "ನಕ್ಷೆ ತೆರೆಯಿರಿ",
+    close: "ಮುಚ್ಚಿ",
+    map: "ಮಾದರಿ ನಕ್ಷೆ",
+    sample: "ಮಾದರಿ ಪ್ರಯಾಣ",
+    junction: "ವೃತ್ತ",
+    min: "ನಿಮಿ",
+    spare: "ಉಳಿದ ಸಮಯ",
+    unit: "ಘಟಕ",
+    owner: "ಕೇಂದ್ರ",
+    pending: "ಬಾಕಿ",
+    received: "ವಿನಂತಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ",
+    assigned: "ಅಧಿಕಾರಿ ನಿಯೋಜಿಸಲಾಗಿದೆ",
+    enroute: "ಅಧಿಕಾರಿ ದಾರಿಯಲ್ಲಿದ್ದಾರೆ",
+    onsite: "ಅಧಿಕಾರಿ ವೃತ್ತದಲ್ಲಿದ್ದಾರೆ",
+    blocked: "ನಿರ್ಗಮನ ಮುಚ್ಚಿದೆ",
+    ready: "ವೃತ್ತ ಸಿದ್ಧವಾಗಿದೆ",
+    uncovered: "ಯಾರೂ ಸಮಯಕ್ಕೆ ತಲುಪಲು ಸಾಧ್ಯವಿಲ್ಲ",
+    handover: "ಹಸ್ತಾಂತರ ಬಾಕಿ",
+    gate: "ಆಸ್ಪತ್ರೆಯ ದ್ವಾರದಲ್ಲಿ",
+    report: "ಆಗಮನ ದೃಢಪಟ್ಟಿದೆ",
+    complete: "ವರದಿ ಸಲ್ಲಿಸಲಾಗಿದೆ",
+    cancelled: "ಪ್ರಯಾಣ ರದ್ದಾಗಿದೆ",
+    assign: "ನಿಯೋಜಿಸಿ",
+    depart: "ಕರ್ತವ್ಯ ದೃಢಪಡಿಸಿ",
+    arrive: "ತಲುಪಿದ್ದನ್ನು ದೃಢಪಡಿಸಿ",
+    clear: "ನಿರ್ಗಮನ ಮುಕ್ತವಾಗಿದೆ",
+    pass: "ವಾಹನ ದಾಟಿದೆ",
+    accept: "ಜವಾಬ್ದಾರಿ ಸ್ವೀಕರಿಸಿ",
+    finish: "ಆಗಮನ ದೃಢಪಡಿಸಿ",
+    submit: "ವರದಿ ಸಲ್ಲಿಸಿ",
+    resolve: "ಮತ್ತೆ ತೆರೆಯಲಾಗಿದೆ",
+    backup: "ಬದಲಿ ಅಧಿಕಾರಿ ಸೇರಿಸಿ",
+    obstacle: "ಅಧಿಕಾರಿ ಲಭ್ಯವಿಲ್ಲ",
+    block: "ನಿರ್ಗಮನ ಮುಚ್ಚಿದೆ",
+    timeout: "ದೃಢೀಕರಣ ಬಂದಿಲ್ಲ",
+    review: "ಮೇಲ್ವಿಚಾರಕರ ಪರಿಶೀಲನೆಗೆ ಕಳುಹಿಸಿ",
+    wait: "ಮುಂದಿನ ಕೆಲಸ",
+    auto: "ಅಭ್ಯಾಸ ನಡೆಸಿ",
+    pause: "ವಿರಾಮ",
+    next: "ಮುಂದಿನ ಹಂತ",
+    jump: "ಪಾತ್ರ ಬದಲಿಸಿ",
+    stop: "ಅಭ್ಯಾಸ ಮುಗಿಸಿ",
+    confirm: "ಅಭ್ಯಾಸ ಮುಗಿಸುವುದೇ?",
+    yes: "ಮುಗಿಸಿ",
+    no: "ಮುಂದುವರಿಸಿ",
+    events: "ಘಟನೆಗಳು",
+    newTrip: "ಮತ್ತೆ ಅಭ್ಯಾಸ ಮಾಡಿ",
+    empty: "ಹಿಂದಿನ ಪ್ರಯಾಣವಿಲ್ಲ",
+    emptyText: "ಮುಗಿದ ಮತ್ತು ರದ್ದಾದ ಪ್ರಯಾಣಗಳು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ.",
+    clearHistory: "ಇತಿಹಾಸ ಅಳಿಸಿ",
+    confirmHistory: "ಇತಿಹಾಸ ಅಳಿಸುವುದೇ?",
+    delete: "ಅಳಿಸಿ",
+    back: "ಹಿಂದೆ",
+    reviewed: "ಪರಿಶೀಲನೆಗೆ ಕೋರಲಾಗಿದೆ",
+    historySub: "ಕೊನೆಯ 20 ಅಭ್ಯಾಸಗಳನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ.",
+    idle: "ಸಕ್ರಿಯ ಪ್ರಯಾಣವಿಲ್ಲ",
+    idleText: "ಪ್ರಯಾಣಿಕರ ಪಾತ್ರದಲ್ಲಿ ಅಭ್ಯಾಸ ಆರಂಭಿಸಿ.",
+    deskNote: "ಪಾತ್ರ ಬದಲಿಸಿದಾಗ ಅಭ್ಯಾಸ ನಿಲ್ಲುತ್ತದೆ.",
+    gap: "ನಿಯಂತ್ರಣ ಕೊಠಡಿಯಿಂದ ನೆರವು ಬೇಕು.",
+    estimated: "ಇವು ಅಂದಾಜುಗಳು ಮಾತ್ರ",
+    live: "ನಡೆಯುತ್ತಿದೆ",
+    manual: "ವಿರಾಮ",
+    completeText: "ಅಭ್ಯಾಸವನ್ನು ಇತಿಹಾಸದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.",
+    safe: "ನೈಜ ಸೇವೆ ಅಥವಾ ಸಿಗ್ನಲ್ ನಿಯಂತ್ರಣ ಇಲ್ಲ.",
+    versionError: "ಪ್ರಯಾಣ ಬದಲಾಗಿದೆ. ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ.",
+    offline: "ಬದಲಾವಣೆಗಳು ಉಳಿಯದಿರಬಹುದು.",
+    serviceLost: "ಸಂಪರ್ಕ ಕಡಿತವಾಗಿದೆ. ಮಾಹಿತಿ ಹಳೆಯದಾಗಿರಬಹುದು. ಮತ್ತೆ ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…",
+    noCase: "ಮೊದಲು ಪ್ರಯಾಣ ಆರಂಭಿಸಿ.",
+    crossing: "ಮುಂದಿನ ಕೇಂದ್ರ",
+    same: "ಈಗಿನ ಕೇಂದ್ರ ಜವಾಬ್ದಾರಿ ವಹಿಸುತ್ತದೆ.",
+    languageLabel: "ಕನ್ನಡ",
+    help: "ಅಭ್ಯಾಸಕ್ಕಾಗಿ ಪಾತ್ರ ಆರಿಸಿ. ಇತರ ಹಂತಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಡೆಸಬಹುದು.",
+    summary: "ಪ್ರಯಾಣ ಸಾರಾಂಶ",
+    resume: "ಮುಂದುವರಿಸಿ",
+    exitCheck: "ನಿರ್ಗಮನ ಪರಿಶೀಲನೆ ಬಾಕಿ.",
+    steps: "ದಾಟಿದ ವೃತ್ತಗಳು",
+    noCoverage: "ಬೇರೆ ಪ್ರದೇಶ ಆಯ್ಕೆಮಾಡಿ."
+  };
+
+  // app/locales/index.js
+  var locales = { en: en_default, hi: hi_default, kn: kn_default };
+  var names = { en: "English", hi: "हिन्दी", kn: "ಕನ್ನಡ" };
+  function preferred(tags) {
+    return tags.map((tag) => tag.split("-")[0]).find((code) => Object.hasOwn(locales, code)) ?? "en";
+  }
+
+  // app/ui/help.js
+  var helpText = {
+    en: { call: "Call 112", where: "My location", emergency: "Real emergency in India?", title: "Tell the operator where you are", prompt: "“I need emergency help. I’m near ___, on ___ road, travelling towards ___.”", privacy: "Use this device’s location once. GreenWay does not save it or send it to the practice desk or 112.", find: "Show my coordinates", wait: "Finding location…", fail: "Location unavailable. Give the nearest landmark, road and direction instead.", copy: "Copy coordinates", copied: "Copied", manual: "Select the coordinates to copy them manually.", close: "Close", time: "Measured at", accuracy: "Estimated accuracy", old: "Location expired. Check again if safe.", safe: "If you are driving, ask a passenger to help or stop safely before using your phone." },
+    hi: { call: "112 पर कॉल", where: "मेरी जगह", emergency: "भारत में आपात स्थिति?", title: "ऑपरेटर को अपनी जगह बताएँ", prompt: "“मुझे आपात मदद चाहिए। मैं ___ के पास ___ सड़क पर हूँ और ___ की ओर जा रहा/रही हूँ।”", privacy: "इस डिवाइस की जगह एक बार देखें। GreenWay इसे सेव नहीं करता और अभ्यास डेस्क या 112 को नहीं भेजता।", find: "मेरी जगह दिखाएँ", wait: "जगह खोज रहे हैं…", fail: "जगह नहीं मिली। नज़दीकी पहचान, सड़क और दिशा बताएँ।", copy: "स्थान कॉपी करें", copied: "कॉपी हो गया", manual: "कॉपी करने के लिए अंक चुनें।", close: "बंद करें", time: "समय", accuracy: "अनुमानित सटीकता", old: "पुरानी जानकारी। सुरक्षित होने पर फिर जाँचें।", safe: "गाड़ी चलाते समय किसी यात्री की मदद लें या फ़ोन इस्तेमाल करने से पहले सुरक्षित जगह रुकें।" },
+    kn: { call: "112 ಕರೆ", where: "ನನ್ನ ಸ್ಥಳ", emergency: "ಭಾರತದಲ್ಲಿ ತುರ್ತು ಪರಿಸ್ಥಿತಿಯೇ?", title: "ನೀವು ಎಲ್ಲಿದ್ದೀರಿ ಎಂದು ತಿಳಿಸಿ", prompt: "“ನನಗೆ ತುರ್ತು ಸಹಾಯ ಬೇಕು. ನಾನು ___ ಹತ್ತಿರ ___ ರಸ್ತೆಯಲ್ಲಿ ___ ಕಡೆಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ.”", privacy: "ಈ ಸಾಧನದ ಸ್ಥಳವನ್ನು ಒಮ್ಮೆ ನೋಡಿ. GreenWay ಇದನ್ನು ಉಳಿಸುವುದಿಲ್ಲ ಅಥವಾ ಅಭ್ಯಾಸ ಕೇಂದ್ರಕ್ಕೆ ಅಥವಾ 112ಕ್ಕೆ ಕಳುಹಿಸುವುದಿಲ್ಲ.", find: "ನನ್ನ ಸ್ಥಳ ತೋರಿಸಿ", wait: "ಸ್ಥಳ ಹುಡುಕಲಾಗುತ್ತಿದೆ…", fail: "ಸ್ಥಳ ಸಿಗಲಿಲ್ಲ. ಹತ್ತಿರದ ಗುರುತು, ರಸ್ತೆ ಮತ್ತು ದಿಕ್ಕು ತಿಳಿಸಿ.", copy: "ಸ್ಥಳ ನಕಲಿಸಿ", copied: "ನಕಲಿಸಲಾಗಿದೆ", manual: "ನಕಲಿಸಲು ಅಂಕಿಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ.", close: "ಮುಚ್ಚಿ", time: "ಸಮಯ", accuracy: "ಅಂದಾಜು ನಿಖರತೆ", old: "ಹಳೆಯ ಸ್ಥಳ. ಸುರಕ್ಷಿತವಾಗಿದ್ದರೆ ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ.", safe: "ವಾಹನ ಚಾಲನೆ ಮಾಡುವಾಗ ಪ್ರಯಾಣಿಕರ ಸಹಾಯ ಪಡೆಯಿರಿ ಅಥವಾ ಫೋನ್ ಬಳಸುವ ಮೊದಲು ಸುರಕ್ಷಿತವಾಗಿ ನಿಲ್ಲಿಸಿ." }
+  };
+  function positionText(position, now = Date.now()) {
+    const { latitude: lat, longitude: lon, accuracy } = position?.coords ?? {};
+    const age = now - position?.timestamp;
+    if (![lat, lon, accuracy, age].every(Number.isFinite) || Math.abs(lat) > 90 || Math.abs(lon) > 180 || accuracy < 0 || age < 0 || age >= 12e4) return null;
+    return { point: lat.toFixed(5) + ", " + lon.toFixed(5), metres: Math.ceil(accuracy), remaining: 12e4 - age };
+  }
+  function helpBar(lang2) {
+    const t = helpText[lang2];
+    return `<span>${t.emergency}</span><a href="tel:112">${ico("phone", 17)}${t.call}</a>
+ <button id="where" aria-haspopup="dialog">${ico("pin", 17)}${t.where}</button>
+ <select aria-label="Emergency language">${Object.entries(names).map(([code, name]) => `<option value="${code}" ${code === lang2 ? "selected" : ""}>${name}</option>`).join("")}</select>`;
+  }
+  function setupHelp(lang2, changed) {
+    const bar = document.getElementById("helpBar"), dialog = document.getElementById("locationHelp");
+    let timer, request = 0;
+    function clear() {
+      request++;
+      clearTimeout(timer);
+      dialog.replaceChildren();
+    }
+    dialog.onclose = clear;
+    window.addEventListener("pagehide", () => {
+      dialog.close();
+      clear();
+    });
+    function configure(code) {
+      bar.lang = code;
+      bar.innerHTML = helpBar(code);
+      bar.querySelector("select").onchange = (e) => {
+        configure(e.target.value);
+        changed(e.target.value);
+      };
+      bar.querySelector("button").onclick = () => open(code);
+    }
+    function open(code) {
+      const t = helpText[code];
+      dialog.lang = code;
+      dialog.innerHTML = `<button id="closeHelp">${t.close} ×</button><h2 id="helpTitle">${t.title}</h2>
+   <p class="phrase">${t.prompt}</p><a href="tel:112">${ico("phone", 18)}${t.call}</a>
+   <p>${t.safe}</p><small>${t.privacy}</small>
+   <button class="secondary" id="locate">${ico("pin")}${t.find}</button>
+   <div role="status" aria-live="polite"></div><button class="soft" id="copyPoint" hidden>${t.copy}</button>`;
+      const find = dialog.querySelector("#locate"), output = dialog.querySelector("[role=status]"), copy = dialog.querySelector("#copyPoint");
+      dialog.querySelector("#closeHelp").onclick = () => dialog.close();
+      find.onclick = () => {
+        const id = ++request;
+        clearTimeout(timer);
+        copy.hidden = true;
+        copy.onclick = null;
+        copy.textContent = t.copy;
+        find.disabled = true;
+        output.textContent = t.wait;
+        function fail() {
+          if (id !== request) return;
+          find.disabled = false;
+          output.textContent = t.fail;
+        }
+        try {
+          navigator.geolocation.getCurrentPosition((pos) => {
+            if (id !== request || !dialog.open) return;
+            const fix = positionText(pos);
+            if (!fix) return fail();
+            find.disabled = false;
+            const point = document.createElement("strong");
+            point.textContent = fix.point;
+            output.replaceChildren(point, document.createTextNode(t.accuracy + " ±" + fix.metres + " m · " + t.time + " " + new Date(pos.timestamp).toLocaleTimeString()));
+            copy.hidden = false;
+            copy.onclick = async () => {
+              if (!positionText(pos)) return expire();
+              try {
+                await navigator.clipboard.writeText(fix.point);
+                if (id === request) copy.textContent = t.copied;
+              } catch {
+                if (id === request) copy.textContent = t.manual;
+              }
+            };
+            function expire() {
+              if (request !== id) return;
+              copy.hidden = true;
+              copy.onclick = null;
+              output.textContent = t.old;
+            }
+            timer = setTimeout(expire, fix.remaining);
+          }, fail, { maximumAge: 0, timeout: 1e4, enableHighAccuracy: true });
+        } catch {
+          fail();
+        }
+      };
+      dialog.showModal();
+    }
+    configure(lang2);
+    return configure;
+  }
+
+  // app/map/places.js
+  var areas = {
+    blr: {
+      starts: [["Trinity", 12.97295, 77.61704], ["Halasuru", 12.9756, 77.626]],
+      via: [["M.G. Road", 12.9756, 77.6068], ["Cubbon Park Metro", 12.981095, 77.59686], ["Vidhana Soudha", 12.9796, 77.5906]],
+      ends: [["St Martha’s Hospital", 12.9691, 77.5858], ["Bowring Hospital", 12.9835, 77.6044]]
+    },
+    ncr: {
+      starts: [["India Gate", 28.6129, 77.2295], ["National Stadium", 28.6125, 77.2369]],
+      via: [["Mandi House", 28.6259, 77.2342], ["Barakhamba Road", 28.6299, 77.2249], ["Connaught Place", 28.6315, 77.2167]],
+      ends: [["Dr RML Hospital", 28.6243, 77.2028], ["Lok Nayak Hospital", 28.6387, 77.2393]]
+    }
+  };
+  function points(r) {
+    const a = areas[r.region];
+    return a ? [a.starts[r.from], ...a.via, a.ends[r.to]] : [];
+  }
+  function regional(t, r) {
+    const a = areas[r.region], names2 = (list) => list.map((p) => p[0]);
+    return a ? { ...t, origins: names2(a.starts), ends: names2(a.ends), stops: names2(a.via) } : t;
+  }
+  function project(lat, lon, z) {
+    const scale = 256 * 2 ** z;
+    return [(lon + 180) / 360 * scale, (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * scale];
+  }
+
+  // app/ui/controls.js
+  var button = (action, label2, style = "plain", icon = "", tail = "") => `<button type="button" class="${style}" data-act="${action}">${icon ? ico(icon) : ""}${label2}${tail ? ico(tail) : ""}</button>`;
+  var iconButton = (action, label2, icon, on = false) => `<button type="button" class="icon ${on ? "active" : ""}" title="${label2}" aria-label="${label2}" data-act="${action}">${ico(icon)}</button>`;
+  function pick(key2, label2, values, selected, content) {
+    return `<label class="pick ${key2}">${content}${ico("down", 16)}
+ <select aria-label="${label2}" data-pick="${key2}">${Object.entries(values).map(([v, n]) => `<option value="${v}" ${String(selected) === v ? "selected" : ""}>${n}</option>`).join("")}</select></label>`;
+  }
+  var ref = (trip) => "GW-" + String(trip.id).padStart(4, "0");
+
+  // app/map/geo.js
+  var lines = /* @__PURE__ */ new Map();
+  function geoPanel(t, r, u2, fixed) {
+    const loc = ico("pin", 17) + t[r.region];
+    return `<section class="map geo" aria-label="Geographic practice map">
+ <div id="geoCanvas"></div>
+ <div class="pinbar">${fixed ? `<span class="staticloc">${loc}</span>` : pick("region", t.city, { blr: t.blr, ncr: t.ncr, rural: t.rural }, r.region, loc)}</div>
+ <div class="maptop">${iconButton("expand", u2.full ? t.close : t.expand, u2.full ? "cross" : "expand")}</div>
+ <div class="zooms">${iconButton("in", t.zoomIn, "plus")}${iconButton("out", t.zoomOut, "minus")}${iconButton("center", t.reset, "center")}</div>
+ <div class="geoNote"><span id="layerState">Loading streets…</span> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
+ </section>`;
+  }
+  function road(ps) {
+    const key2 = ps.map(([, lat, lon]) => lon + "," + lat).join(";");
+    if (!lines.has(key2)) lines.set(key2, fetch("https://router.project-osrm.org/route/v1/driving/" + key2 + "?overview=simplified&geometries=geojson", { signal: AbortSignal.timeout(7e3) }).then((r) => r.json()).then((body) => body.routes[0].geometry.coordinates).catch(() => null));
+    return lines.get(key2);
+  }
+  function mount(view, r, trip, alerts) {
+    const el = document.getElementById("geoCanvas");
+    const ps = points(r);
+    if (!ps.length) {
+      el.innerText = "Outside practice coverage";
+      return;
+    }
+    const key2 = JSON.stringify(r);
+    if (view.key !== key2) Object.assign(view, { key: key2, dx: 0, dy: 0, level: 0 });
+    const note = document.getElementById("layerState");
+    setTimeout(() => {
+      if (note.isConnected && !loaded) {
+        failed = true;
+        status2();
+      }
+    }, 1e4);
+    let failed = false, loaded = false, route = null, drag2 = null;
+    function status2() {
+      note.textContent = (failed ? "Street layer unavailable" : loaded ? "Practice" : "Loading streets…") + " · " + (route ? "OSRM route" : "Checkpoints only");
+    }
+    function draw() {
+      const w = el.clientWidth, h = el.clientHeight;
+      if (!w || !h) return;
+      const base = ps.map(([, lat, lon]) => project(lat, lon, 0));
+      const xs = base.map((p) => p[0]), ys = base.map((p) => p[1]);
+      const span = (a) => Math.max(...a) - Math.min(...a);
+      const mid = (a) => (Math.max(...a) + Math.min(...a)) / 2;
+      const fit2 = Math.floor(Math.log2(Math.min(Math.max(120, w - 130) / span(xs), Math.max(80, h - 155) / span(ys))));
+      const z = Math.max(4, Math.min(18, fit2 + view.level));
+      const x0 = mid(xs) * 2 ** z - w / 2 - view.dx, y0 = mid(ys) * 2 ** z - h / 2 - view.dy - 8;
+      const local = (lat, lon) => {
+        const [x, y] = project(lat, lon, z);
+        return [x - x0, y - y0];
+      };
+      let html = "";
+      for (let x = Math.floor(x0 / 256); x < (x0 + w) / 256; x++) for (let y = Math.floor(y0 / 256); y < (y0 + h) / 256; y++) {
+        if (x < 0 || y < 0 || x >= 2 ** z || y >= 2 ** z) continue;
+        html += `<img alt="" draggable="false" referrerpolicy="origin" src="https://tile.openstreetmap.org/${z}/${x}/${y}.png" style="left:${x * 256 - x0}px;top:${y * 256 - y0}px">`;
+      }
+      const coords = ps.map(([, lat, lon]) => local(lat, lon));
+      const path = coords.map((x) => x.join(",")).join(" ");
+      html += `<svg width="100%" height="100%"><polyline points="${path}" fill="none" stroke="#007657" stroke-dasharray="5 6" stroke-width="3"/></svg>`;
+      const current = Math.min(trip?.passed === 3 ? 4 : trip?.passed ?? 0, 4);
+      coords.forEach(([x, y], i) => {
+        const warn = alerts?.some((a) => a.region === r.region && a.stop === i - 1);
+        html += `<span class="geoPoint ${warn ? "warn" : ""} ${current === i ? "here" : ""}" style="left:${x}px;top:${y}px" title="${ps[i][0]}">${["S", "1", "2", "3", "H"][i]}</span>`;
+      });
+      el.innerHTML = html;
+      for (const img of el.querySelectorAll("img")) {
+        img.onload = () => {
+          loaded = true;
+          status2();
+        };
+        img.onerror = () => {
+          img.remove();
+          failed = true;
+          status2();
+        };
+      }
+      const line = el.querySelector("polyline");
+      function trace() {
+        if (!route || !line.isConnected) return;
+        line.setAttribute("points", route.map(([lon, lat]) => local(lat, lon).join(",")).join(" "));
+        line.removeAttribute("stroke-dasharray");
+        line.setAttribute("stroke-width", "5");
+        status2();
+      }
+      if (route) trace();
+      else road(ps).then((data) => {
+        if (data) {
+          route = data;
+          trace();
+        }
+      });
+      status2();
+    }
+    draw();
+    el.onpointerdown = (e) => {
+      el.setPointerCapture(e.pointerId);
+      drag2 = [e.clientX, e.clientY];
+    };
+    el.onpointermove = (e) => {
+      if (drag2) el.style.transform = "translate(" + (e.clientX - drag2[0]) + "px," + (e.clientY - drag2[1]) + "px)";
+    };
+    el.onpointerup = (e) => {
+      if (!drag2) return;
+      view.dx += e.clientX - drag2[0];
+      view.dy += e.clientY - drag2[1];
+      drag2 = null;
+      el.style.transform = "";
+      draw();
+    };
+    el.onpointercancel = () => {
+      drag2 = null;
+      el.style.transform = "";
+    };
+  }
+
+  // app/core/scene.js
+  var regions = {
+    blr: { zones: ["KA-1", "KA-1", "KA-2"], supported: true },
+    ncr: { zones: ["DL-1", "DL-1", "UP-1"], supported: true },
+    rural: { zones: [], supported: false }
+  };
+  function scenario(route) {
+    const { zones } = regions[route.region];
+    return zones.map((zone, i) => ({
+      id: i,
+      zone,
+      eta: [6, 8, 11][i] + route.from + (i === 2 ? route.to : 0),
+      dispatch: 1,
+      clearance: [2, 3, 2][i]
+    }));
+  }
+  function roster(route) {
+    const [a, , b] = regions[route.region].zones;
+    return [
+      { id: "T-12", zone: a, travel: [1, 1, 9] },
+      { id: "T-19", zone: a, travel: [2, 6, 9] },
+      { id: "T-24", zone: a, travel: [3, 3, 9] },
+      { id: "T-31", zone: b, travel: [9, 9, 2] },
+      { id: "T-33", zone: b, travel: [9, 9, 4] }
+    ];
+  }
+  function validRoute(r) {
+    return r && typeof r.region === "string" && Object.hasOwn(regions, r.region) && regions[r.region].supported && [0, 1].includes(r.from) && [0, 1].includes(r.to) && ["car", "ambulance"].includes(r.type);
+  }
+
+  // app/core/allocation.js
+  function allocate(tasks, officers, unavailable = []) {
+    const busy = new Set(unavailable);
+    const edges = tasks.map((t) => officers.flatMap((o) => {
+      const travel = o.travel[t.id];
+      if (o.zone !== t.zone || busy.has(o.id) || o.available === false || ![travel, t.eta, t.clearance, t.dispatch].every((x) => Number.isFinite(x) && x >= 0)) return [];
+      const margin = t.eta - t.dispatch - travel - t.clearance;
+      return margin >= 0 ? [{ id: o.id, margin }] : [];
+    }).sort((a, b) => b.margin - a.margin || a.id.localeCompare(b.id)));
+    const owner = /* @__PURE__ */ new Map(), result = tasks.map(() => null);
+    function match(i, visited) {
+      for (const option of edges[i]) {
+        if (visited.has(option.id)) continue;
+        visited.add(option.id);
+        const previous = owner.get(option.id);
+        if (previous === void 0 || match(previous, visited)) {
+          owner.set(option.id, i);
+          result[i] = option;
+          return true;
+        }
+      }
+      return false;
+    }
+    tasks.map((_, i) => i).sort((a, b) => edges[a].length - edges[b].length || a - b).forEach((i) => match(i, /* @__PURE__ */ new Set()));
+    return result;
+  }
+
+  // app/core/actions.js
+  var actions = {
+    received: ["desk", "assign"],
+    assigned: ["officer", "depart"],
+    enroute: ["officer", "arrive"],
+    onsite: ["officer", "clear"],
+    blocked: ["officer", "resolve"],
+    ready: ["officer", "pass"],
+    handover: ["desk", "accept"],
+    gate: ["desk", "finish"],
+    report: ["officer", "submit"],
+    uncovered: ["desk", "backup"]
+  };
+  function choices(phase) {
+    const rule = actions[phase];
+    if (!rule) return [];
+    const options = [rule[1]];
+    if (["assigned", "enroute", "onsite", "blocked", "ready"].includes(phase)) options.push("obstacle");
+    if (["onsite", "ready"].includes(phase)) options.push("block");
+    if (phase === "assigned") options.push("timeout");
+    return options;
+  }
+  var roleFor = (phase) => actions[phase]?.[0];
+  var limited = (trip) => trip?.events.length >= 100 && trip.phase !== "report";
+  function automatic(s) {
+    if (limited(s.trip)) return null;
+    if (!s.trip || ["uncovered", "blocked"].includes(s.trip.phase)) return null;
+    return actions[s.trip.phase]?.[1] ?? null;
+  }
+
+  // app/core/dispatch.js
+  function initial() {
+    return { version: 0, next: 1, trip: null, history: [] };
+  }
+  function openTrip(r, id) {
+    const route = { region: r.region, from: r.from, to: r.to, type: r.type };
+    return {
+      id,
+      route,
+      phase: "received",
+      index: 0,
+      owner: scenario(route)[0].zone,
+      units: allocate(scenario(route), roster(route)),
+      priority: null,
+      excluded: [],
+      events: [],
+      passed: 0,
+      review: false
+    };
+  }
+  function replaceUnit(trip) {
+    const { index, units, route, excluded } = trip;
+    const reserved = units.filter(Boolean).map((unit) => unit.id);
+    const [alternative] = allocate([scenario(route)[index]], roster(route), [...excluded, ...reserved]);
+    units[index] = alternative;
+    trip.phase = alternative ? "assigned" : "uncovered";
+  }
+  function change(t, action) {
+    const tasks = scenario(t.route);
+    switch (action) {
+      case "assign":
+        t.phase = t.units[0] ? "assigned" : "uncovered";
+        break;
+      case "depart":
+        t.phase = "enroute";
+        break;
+      case "arrive":
+        t.phase = "onsite";
+        break;
+      case "clear":
+        t.phase = "ready";
+        break;
+      case "block":
+        t.phase = "blocked";
+        break;
+      case "resolve":
+        t.phase = "onsite";
+        break;
+      case "timeout":
+      case "obstacle":
+        t.excluded.push(t.units[t.index].id);
+        replaceUnit(t);
+        break;
+      case "backup":
+        t.units[t.index] = { id: "R-" + (t.events.length + 1), margin: null };
+        t.phase = "assigned";
+        break;
+      case "pass":
+        t.passed++;
+        if (t.passed === tasks.length) t.phase = "gate";
+        else {
+          t.index++;
+          t.phase = tasks[t.index].zone !== t.owner ? "handover" : t.units[t.index] ? "assigned" : "uncovered";
+        }
+        break;
+      case "accept":
+        t.owner = tasks[t.index].zone;
+        t.phase = t.units[t.index] ? "assigned" : "uncovered";
+        break;
+      case "finish":
+        t.phase = "report";
+        break;
+      case "submit":
+        t.phase = "complete";
+        break;
+      case "cancel":
+        t.phase = "cancelled";
+        break;
+    }
+  }
+  function step(s, cmd, now = Date.now()) {
+    if (cmd?.version !== s.version || !Number.isFinite(now)) return s;
+    const { action, role, route } = cmd;
+    const active = s.trip;
+    if (action === "start") {
+      if (active || role !== "passenger" || !validRoute(route)) return s;
+    } else if (["stuck", "moving", "seen"].includes(action)) {
+      if (!active || active.id !== cmd.id || active.passed === 3 || limited(active) || action === "stuck" && active.events.length >= 75) return s;
+      if (action === "seen") {
+        if (!["desk", "officer"].includes(role) || active.delay !== "pending") return s;
+      } else {
+        if (role !== "passenger") return s;
+        if (action === "stuck" && active.delay || action === "moving" && !active.delay) return s;
+      }
+    } else if (["publish", "withdraw"].includes(action)) {
+      if (role !== "desk" || !active?.lead || active.id !== cmd.id || active.passed === 3 || limited(active)) return s;
+    } else if (action === "changeLead") {
+      if (role !== "desk" || !active || active.id !== cmd.id || !active.priority || limited(active) || !/^[a-z0-9-]{1,32}$/.test(cmd.lead ?? "") || !["medium", "high", "critical"].includes(cmd.priority)) return s;
+    } else if (action === "clearHistory" && !active && role === "passenger") {
+      return { ...s, version: s.version + 1, history: [] };
+    } else if (!active || cmd.id !== active.id || limited(active) && action !== "cancel") return s;
+    else if (action === "cancel") {
+      if (active.phase === "report" || !["desk", "passenger", "officer"].includes(role)) return s;
+    } else if (roleFor(active.phase) !== role || !choices(active.phase).includes(action)) return s;
+    if (action === "assign" && !["medium", "high", "critical"].includes(cmd.priority ?? "medium")) return s;
+    const t = active ? structuredClone(active) : openTrip(route, s.next);
+    if (action === "start" && cmd.lead) {
+      t.lead = cmd.lead;
+      t.priority = "medium";
+      t.phase = "assigned";
+    }
+    if (action === "stuck") t.delay = "pending";
+    if (action === "seen") t.delay = "seen";
+    if (["pass", "moving", "cancel"].includes(action)) delete t.delay;
+    if (action === "publish") t.notice = now + 6e5;
+    if (["withdraw", "pass", "cancel"].includes(action)) delete t.notice;
+    const index = t.index, before = t.units[index]?.id;
+    if (action !== "start") change(t, action);
+    if (["assign", "changeLead"].includes(action) && cmd.lead) t.lead = cmd.lead;
+    if (action === "assign" || action === "changeLead") t.priority = cmd.priority ?? "medium";
+    if (action === "submit") t.review = cmd.review === true;
+    t.events.push({ action, at: now, role, index, unit: before ?? t.units[index]?.id ?? null, phase: t.phase });
+    const ending = ["complete", "cancelled"].includes(t.phase);
+    return {
+      version: s.version + 1,
+      next: s.next + (active ? 0 : 1),
+      trip: ending ? null : t,
+      history: ending ? [t, ...s.history].slice(0, 20) : s.history
+    };
+  }
+
+  // app/core/storage.js
+  var key = "greenway.practice.v1";
+  function readPreference(k) {
+    try {
+      return localStorage.getItem(k);
+    } catch {
+      return null;
+    }
+  }
+  function savePreference(k, v) {
+    try {
+      localStorage.setItem(k, v);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  var eventTypes = /* @__PURE__ */ new Set(["stuck", "moving", "seen", "start", "cancel", "changeLead", "publish", "withdraw", ...Object.keys(actions).flatMap(choices)]);
+  var unitId = (id) => typeof id === "string" && /^[TR]-\d+$/.test(id);
+  var closed = (t) => ["complete", "cancelled"].includes(t?.phase);
+  function validState(s) {
+    if (!s || !Number.isSafeInteger(s.version) || !Number.isSafeInteger(s.next) || !Array.isArray(s.history)) return false;
+    if (s.history.length > 20 || !s.history.every(closed) || s.trip !== null && (!s.trip || closed(s.trip))) return false;
+    const trips = s.trip ? [s.trip, ...s.history] : s.history;
+    return trips.every((t) => t && [void 0, "pending", "seen"].includes(t.delay) && Number.isSafeInteger(t.id) && validRoute(t.route) && [0, 1, 2].includes(t.index) && [0, 1, 2, 3].includes(t.passed) && (t.lead == null || typeof t.lead === "string" && /^[a-z0-9-]{1,32}$/.test(t.lead)) && typeof t.phase === "string" && typeof t.review === "boolean" && [null, "medium", "high", "critical"].includes(t.priority) && Array.isArray(t.excluded) && t.excluded.every(unitId) && (Object.hasOwn(actions, t.phase) || ["complete", "cancelled"].includes(t.phase)) && typeof t.owner === "string" && /^[A-Z]{2}-\d+$/.test(t.owner) && Array.isArray(t.units) && t.units.length === 3 && (t.units[t.index] || ["uncovered", "handover", "cancelled"].includes(t.phase)) && t.units.every((u2) => u2 === null || unitId(u2?.id) && (u2.margin === null || Number.isFinite(u2.margin))) && Array.isArray(t.events) && t.events.length > 0 && t.events.length <= 101 && t.events.at(-1)?.phase === t.phase && t.events.every((e) => Number.isFinite(e?.at) && Math.abs(e.at) < 864e13 && (e.unit === null || typeof e.unit === "string" && /^[TR]-\d+$/.test(e.unit)) && eventTypes.has(e.action) && typeof e.phase === "string" && (closed(e) || Object.hasOwn(actions, e.phase)) && [0, 1, 2].includes(e.index)));
+  }
+  function localStore() {
+    let state = initial();
+    try {
+      const raw = JSON.parse(readPreference(key));
+      if (validState(raw)) state = raw;
+    } catch {
+    }
+    return {
+      read: async () => state,
+      send: async (cmd) => {
+        const updated = step(state, cmd);
+        const changed = updated !== state;
+        state = updated;
+        return { state, changed, saved: savePreference(key, JSON.stringify(state)) };
+      }
+    };
+  }
+  function roomStore(room, tab, logout) {
+    async function request(cmd) {
+      const response = await fetch("./api/" + room, { cache: "no-store", signal: AbortSignal.timeout(8e3), headers: { "X-GreenWay-Tab": tab, "Content-Type": "application/json" }, ...cmd ? { method: "POST", body: JSON.stringify(cmd) } : {} });
+      if (response.status === 401) {
+        await logout();
+        throw Error();
+      }
+      if (response.status === 403) throw Error("forbidden");
+      if (!response.ok && response.status !== 409) throw Error("Practice room unavailable");
+      const state = await response.json();
+      if (!validState(state)) throw Error("Invalid snapshot");
+      return { state, changed: response.ok, saved: true };
+    }
+    return { read: async () => (await request()).state, send: request };
+  }
+
+  // app/core/conflict.js
+  function drill(region) {
+    const route = { region, from: 0, to: 0 };
+    const tasks = scenario(route).slice(0, 2);
+    if (tasks.length !== 2) return null;
+    return { region, tasks, units: [null, null], critical: null, events: [] };
+  }
+  function decide(s, action) {
+    if (!s) return s;
+    const primary = action === "A" ? 0 : action === "B" ? 1 : null;
+    const assigned = s.units.findIndex(Boolean);
+    const relief = action === "relief";
+    if (relief ? assigned < 0 || s.units.every(Boolean) : primary === null || assigned !== -1) return s;
+    const target = relief ? 1 - assigned : primary;
+    const team = roster({ region: s.region }).filter((o) => o.id === "T-12" || relief && o.id === "T-24");
+    const busy = s.units.filter(Boolean).map((u2) => u2.id);
+    const [unit] = allocate([s.tasks[target]], team, busy);
+    if (!unit) return s;
+    const units = [...s.units];
+    units[target] = unit;
+    const event = { target, unit: unit.id, action };
+    return { ...s, units, critical: relief ? s.critical : 1 - target, events: [...s.events, event] };
+  }
+
+  // app/ui/operations.js
+  function controls(t, trip, u2) {
+    if (!u2.shared || u2.role !== "desk") return "";
+    if (!u2.officers?.length) return '<p class="warning">No officer account in this room. Add an officer before assigning.</p>';
+    const lead = [u2.lead, trip.lead].find((n) => u2.officers.includes(n)) || u2.officers[0];
+    const options = Object.fromEntries(u2.officers.map((n) => [n, n]));
+    const select = pick("lead", "Lead officer", options, lead, "Lead officer · " + lead);
+    const priority = pick(
+      "priority",
+      t.priority,
+      { medium: t.medium, high: t.high, critical: t.critical },
+      u2.priority,
+      t.priority + " · " + t[u2.priority]
+    );
+    return `<div class="ops">${select}${trip.priority ? priority + button("do-changeLead", "Update duty", "soft") : ""}</div>`;
+  }
+  var safe = (v) => typeof v === "string" && /^[a-zA-Z0-9-]{1,32}$/.test(v) ? v : "—";
+  function audit(t, rows) {
+    if (!rows?.length) return "";
+    return `<details class="navigation"><summary>Recent room activity</summary>${rows.map((row) => `<div class="record"><time>${new Date(row.at).toLocaleTimeString()}</time><div>${safe(row.actor)} · ${safe(row.action)}
+  <small>GW-${Number(row.incident)} · Lead ${safe(row.lead)} · ${safe(row.priority)}</small></div></div>`).join("")}</details>`;
+  }
+  function externalMaps(destination) {
+    return `<details class="navigation"><summary>Open external directions</summary>
+ <p>Check the suggested place. Only the destination goes to your chosen provider when you open directions.</p>
+ <input value="${destination ?? ""}" aria-label="Map destination" placeholder="Place or address" maxlength="180">
+ <div class="controls">${button("maps-google", "Google Maps", "secondary")}${button("maps-apple", "Apple Maps", "secondary")}</div></details>`;
+  }
+  function directions(provider, value) {
+    const dest = encodeURIComponent(value.trim());
+    if (!dest) return null;
+    return provider === "google" ? "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" + dest : "https://maps.apple.com/?dirflg=d&daddr=" + dest;
+  }
+
+  // app/map/streets.js
+  var main = [
+    "M-600 723L116 461 239 416 349 305 510 240 592 127 950 -366",
+    "M-420 30L38 118 276 164 506 105 850 18 1260 18",
+    "M-85 -200L64 7 145 136 239 416 350 690 489 1040",
+    "M61 -260L276 164 349 305 423 502 570 905",
+    "M-425 481L77 324 349 305 667 400 1180 564",
+    "M-375 652L116 461 75 323 38 118 0 -215",
+    "M-280 926L235 569 424 502 623 459 1058 378",
+    "M188 921L172 696 235 569 239 416 393 398 624 459 1150 581",
+    "M-99 -257L590 126 752 242 978 426",
+    "M395 -300L506 105 510 240 548 364 626 701 735 954",
+    "M-494 327L25 238 298 207 510 240 749 243 1280 193",
+    "M-345 714L305 645 528 593 736 548 960 512",
+    "M-20 1011L90 678 115 460 306 510 423 502 549 364 704 79 951 -299",
+    "M584 1031L721 597 667 400 752 242 852 -50",
+    "M-612 -104L-82 28 276 164 350 36 548 -101 1034 -122"
+  ].join(" ");
+  var points2 = [[116, 461], [239, 416], [349, 305], [510, 240], [592, 127]];
+  function routePoints(r) {
+    return [r.from ? [235, 569] : points2[0], ...points2.slice(1, 4), r.to ? [506, 105] : points2[4]];
+  }
+  function tile(id, angle, scale) {
+    return `<pattern id="${id}" width="170" height="135" patternUnits="userSpaceOnUse" patternTransform="rotate(${angle}) scale(${scale})">
+ <rect width="170" height="135" fill="#e8eae6"/>
+ <path fill="none" stroke="#fafbf9" stroke-width="6" d="M0 132h170M3 0v135M0 55h170M68 0v55M98 55v80M5 94h93M134 0v55"/>
+ <path fill="none" stroke="#f7f9f6" stroke-width="3" d="M40 0v36h28m55 19v42h47M32 94v38M98 115H65V94M4 75h52M85 55V15h39"/>
+ <path fill="#dee3df" d="M11 8h18v14H11zM9 27h20v7H9zm37 14h14v7H46zm61 24h9v24h-9zm24 2h28v20h-28zm-22 41h10v12h-10zm20-3h25v13h-25zm-85-3h11v22H44zm31-36h13v18H75zM73 6h35v4H73zM13 84h22v4H13zM91 24h15v25H91z"/>
+ <path fill="#d1e7cf" d="M142 5h20v24h-20zM10 101h14v20H10z"/></pattern>`;
+  }
+  function streets(traffic) {
+    return `<defs>${tile("grid", -20, 0.92)}${tile("east", 15, 0.79)}
+ <path id="avenues" d="${main}"/></defs>
+ <rect x="-900" y="-650" width="2550" height="2000" fill="url(#grid)"/>
+ <path d="M126 -160 349 305 549 364 670 870 1560 800 1530 -450Z" fill="url(#east)"/>
+ <g fill="#c2e3c0" stroke="#f7faf3" stroke-width="4">
+ <path d="M76 125 272 165 294 204 136 225 106 188Z"/>
+ <path d="M97 235 172 224 186 263 145 310 78 318Z"/>
+ <path d="M625 156 724 226 692 238 538 235Z"/>
+ <path d="M269 426 383 410 412 487 309 502 282 470Z"/>
+ <path d="M-193 15 19 60 28 225-130 240Z M497 610 580 585 604 720 540 745Z M596 -122 816 -193 773 13 642 42Z"/>
+ </g>
+ <path d="M-490 384Q-91 485 16 499T130 667T423 785Q703 773 746 586T1010 231" fill="none" stroke="#b0ddeb" stroke-width="48"/>
+ <path d="M638 274Q665 236 704 262T744 331Q688 411 663 380T638 274M12 548q83-44 108 15t-4 54-70-13Z" fill="#acddea" stroke="#a5d6e7" stroke-width="2"/>
+ <path d="M276 169 199 193 98 138M100 263l38 12 33-41M296 452l70-25 28 48-66 16Z" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
+ <g fill="none" stroke-linejoin="round"><use href="#avenues" stroke="#d6dbd6" stroke-width="16"/>
+ <use href="#avenues" stroke="white" stroke-width="13"/>
+ <use href="#avenues" stroke="#f2f3ef" stroke-width="2"/>
+ ${traffic ? `<g stroke-width="4" stroke-linecap="round">
+ <path stroke="#f6aa3a" d="M77 324 205 315M545 356 524 287M514 482 599 464M90 124 154 136M305 218 335 278"/>
+ <path stroke="#f3725e" d="M214 314 290 309M516 259 544 348M259 560 335 533M197 291 218 350"/>
+ <path stroke="#57bf97" d="M407 130 489 109M369 313 461 340M8 500 83 473M550 240 673 241M620 579 699 556"/>
+ </g>` : ""}</g>`;
+  }
+
+  // app/map/render.js
+  var label = (x, y, str, c = "#64716e", s = 14) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" fill="${c}" font-weight="600" stroke="#f6faf5" stroke-width="3" paint-order="stroke">${str}</text>`;
+  var dot = (x, y, c) => `<g transform="translate(${x} ${y})"><circle r="30" fill="${c}" opacity=".15"/><circle r="15" fill="white" stroke="#172c42" stroke-opacity=".13"/><circle r="11" fill="${c}"/><circle r="4" fill="white"/></g>`;
+  function finish(x, y) {
+    return `<g transform="translate(${x} ${y})"><ellipse rx="13" ry="4" fill="#193551" opacity=".18"/>
+ <path d="M0 0C-4-8-22-21-22-35a22 22 0 1 1 44 0Q22-23 0 0Z" fill="#dc4750" stroke="#fff" stroke-width="3"/>
+ <path d="M0-46v22M-11-35h22" stroke="white" stroke-width="7"/></g>`;
+  }
+  function mapArt(t, r, trip, traffic = true) {
+    const pts = routePoints(r), [a, b, c, d, e] = pts;
+    const passed = trip?.passed ?? 0;
+    const at = passed === 3 ? 4 : passed;
+    const road2 = pts.map((p) => p.join(",")).join(" ");
+    const tag = (pos, name, off) => label(pos[0] + off[0], pos[1] + off[1], name, "#344845", 16);
+    return `${streets(traffic)}
+ <g class="area">${label(207, 192, t.park, "#477952", 15)}
+ ${label(308, 42, t.north, "#87908b", 16)}${label(421, 560, t.south, "#87908b", 16)}
+ ${label(62, 367, t.west, "#87908b", 14)}${label(701, 309, t.lake, "#4087a8", 14)}</g>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <polyline points="${road2}" stroke="#fff" stroke-width="19"/>
+ <polyline points="${road2}" stroke="#008364" stroke-width="12"/>
+ ${at ? `<polyline points="${pts.slice(0, at + 1).map((p) => p.join(",")).join(" ")}" stroke="#91cdb9" stroke-width="12"/>` : ""}
+ </g>
+ ${[b, c, d].map(([x, y], i) => {
+      const current = trip?.index === i;
+      const color = i < passed ? "#008364" : current && ["blocked", "uncovered"].includes(trip.phase) ? "#ca493a" : "#075e4c";
+      return `<circle cx="${x}" cy="${y}" r="9" fill="white" stroke="${color}" stroke-width="4"/>
+ ${label(x + [-36, 14, -43][i], y + [-17, 39, -18][i], t.stops[i], color)}`;
+    }).join("")}
+ ${tag(a, t.origins[r.from], [r.from ? -48 : 10, r.from ? -19 : 44])}
+ ${tag(e, t.ends[r.to], [-104, -12])}${finish(...e)}${dot(...pts[at], "#3578e4")}`;
+  }
+  function frame(view, w, h) {
+    const top = Math.min(58, h * 0.22);
+    const size = Math.max(705 / w, 610 / (h - top)) / view.zoom;
+    return [353 + view.x - w * size / 2, 305 + view.y - (h + top) * size / 2, w * size, h * size];
+  }
+
+  // app/ui/login.js
+  async function signIn(root2, ready, notice = "") {
+    root2.innerHTML = `<div class="entry">
+ <section class="entryArt" aria-label="GreenWay India"><svg viewBox="0 0 705 610" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${mapArt(en_default, { region: "blr", from: 0, to: 0 })}</svg>
+ <div class="entryCaption"><strong>GreenWay India</strong><span>Emergency traffic coordination</span></div></section>
+ <form><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgZmlsbD0iIzAwNzc1OSIgcng9IjE4Ii8+CjxwYXRoIGZpbGw9IndoaXRlIiBkPSJNMTQgMjhoMTJWMTZoMTJ2MTJoMTJ2MTBIMzh2MTJIMjZWMzhIMTRaIi8+CjxwYXRoIGQ9Ik04IDM0aDEzbDUtOSA3IDE3IDUtMTBoMTgiIHN0cm9rZT0iIzAwNzc1OSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjQiLz4KPC9zdmc+Cg==" width="38" alt="">GreenWay</div>
+ <span class="badge">Practice only · No real help is sent</span>
+ <h1>Sign in</h1><p id="intro">Use the account assigned to your workspace.</p>
+ <div class="modes"><button type="button" id="signin">Sign in</button><button type="button" id="register">New civilian</button></div>
+ <div id="invite" hidden><label>Invitation code<input name="invitation" autocomplete="off" maxlength="24" placeholder="Code from your coordinator"></label></div>
+ <div id="fields"></div><button class="primary" id="submit">Sign in</button>
+ <p role="alert"></p>
+ <div id="google"></div><button id="sms" class="soft" type="button" hidden>Continue with mobile</button>
+ <small id="help">Traffic police and command centre staff need an account and access key from their administrator.</small>
+ </form></div>`;
+    const form = root2.querySelector("form"), get = (id) => form.querySelector("#" + id);
+    const message = form.querySelector("[role=alert]");
+    let mode, phone, busy = false, open = false, join = false;
+    function show(next) {
+      mode = next;
+      if (["signin", "register"].includes(mode)) join = mode === "register";
+      message.textContent = "";
+      for (const m of ["signin", "register"]) get(m).setAttribute("aria-pressed", String(mode === m));
+      form.querySelector("h1").textContent = join ? "Create a civilian account" : "Welcome back";
+      get("intro").textContent = join ? open ? "Register to request practice assistance." : "Ask your coordinator for a single-use invitation. Codes expire after 24 hours." : "Your account opens your assigned workspace.";
+      get("invite").hidden = !join || open;
+      form.elements.invitation.required = join && !open;
+      get("fields").innerHTML = mode === "sms" ? '<label>Indian mobile number<input name="phone" type="tel" placeholder="+919876543210" required pattern="[+]91[6-9][0-9]{9}"></label><small>Request one verification SMS. Carrier charges may apply.</small>' : mode === "verify" ? '<label>Verification code<input name="code" autocomplete="one-time-code" inputmode="numeric" required></label>' : `<label>Account name<input name="account" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="32" placeholder="${join ? "3–28 lowercase letters, digits or hyphens" : "Your account name"}" ${join ? 'pattern="[a-z0-9\\-]{3,28}"' : ""}></label>
+     <label>${join ? "Password" : "Password or staff access key"}<input name="secret" type="password" autocomplete="${join ? "new" : "current"}-password" required maxlength="128" ${join ? 'minlength="12" placeholder="At least 12 characters"' : ""}></label>`;
+      get("submit").textContent = mode === "sms" ? "Send verification code" : mode === "verify" ? "Verify and continue" : join ? "Create civilian account" : "Sign in";
+    }
+    show("signin");
+    message.textContent = notice;
+    for (const m of ["signin", "register", "sms"]) get(m).onclick = () => {
+      if (!busy) show(m);
+    };
+    async function login(body) {
+      if (busy || !form.isConnected) return;
+      if (join && !open) {
+        body.invitation = form.elements.invitation.value.trim();
+        if (!body.invitation) {
+          message.textContent = "Enter your invitation code first.";
+          return;
+        }
+      }
+      busy = true;
+      get("submit").disabled = true;
+      message.textContent = "Please wait…";
+      try {
+        const r = await fetch("./login", { signal: AbortSignal.timeout(15e3), method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        if (r.status === 202) {
+          show("verify");
+          return;
+        }
+        if (!r.ok) throw Error(r.status);
+        const session = await r.json();
+        sessionStorage.setItem("gw.tab", session.tab);
+        ready(session);
+      } catch (err) {
+        message.textContent = err.message === "429" ? "Too many attempts. Try again in a minute." : join ? "Could not create your account. Check your details and invitation, or contact your coordinator." : "Could not sign in. Check your details or refresh to retry.";
+      } finally {
+        busy = false;
+        get("submit").disabled = false;
+      }
+    }
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const values = new FormData(form);
+      if (mode === "sms") {
+        phone = values.get("phone");
+        return login({ mode, phone });
+      }
+      if (mode === "verify") return login({ mode: "sms", phone, code: values.get("code") });
+      login({ mode, name: values.get("account").trim(), secret: values.get("secret") });
+    };
+    fetch("/identity").then((r) => r.json()).then((config) => {
+      if (!form.isConnected) return;
+      open = config.open === true;
+      if (open) {
+        get("invite").hidden = true;
+        form.elements.invitation.required = false;
+        if (join) get("intro").textContent = "Register to request practice assistance.";
+      }
+      get("sms").hidden = !config.sms;
+      if (!config.enabled) return;
+      const script = document.createElement("script");
+      script.src = "https://accounts.google.com/gsi/client";
+      script.onload = () => {
+        if (!form.isConnected) return;
+        const id = window.google.accounts.id;
+        id.initialize({
+          client_id: config.clientId,
+          nonce: config.nonce,
+          auto_select: false,
+          callback: ({ credential }) => login({ credential, nonce: config.nonce })
+        });
+        id.renderButton(get("google"), { theme: "outline", size: "large" });
+      };
+      document.head.append(script);
+    }).catch(() => {
+      message.textContent = "Connection unavailable. Refresh to reconnect.";
+    });
+  }
+  async function resume(root2, ready) {
+    sessionStorage.removeItem("gw.session");
+    const tab = sessionStorage.getItem("gw.tab");
+    if (!tab) return signIn(root2, ready);
+    try {
+      const res = await fetch("/session", { signal: AbortSignal.timeout(8e3), cache: "no-store", headers: { "X-GreenWay-Tab": tab } });
+      if (res.ok) return ready({ ...await res.json(), tab });
+      if (res.status !== 401) throw Error();
+      sessionStorage.removeItem("gw.tab");
+      return signIn(root2, ready, "Session ended. Please sign in again.");
+    } catch {
+      root2.innerHTML = '<p>Unable to verify your session. <a href="/">Retry connection</a></p>';
+    }
+  }
+
+  // app/map/navigation.js
+  var fit = () => ({ x: 0, y: 0, zoom: 1 });
+  function adjust(view, action) {
+    if (action === "center") Object.assign(view, fit());
+    else view.zoom = Math.min(2.9, Math.max(0.75, view.zoom * (action === "in" ? 1.28 : 1 / 1.28)));
+  }
+  function redraw(view) {
+    const svg = document.getElementById("art");
+    if (!svg?.clientWidth || !svg.clientHeight) return;
+    const wide = window.matchMedia("(min-width:761px)").matches && !svg.closest(".full");
+    const inset = wide ? svg.parentElement.querySelector(".pinbar").offsetLeft : 0;
+    const w = svg.clientWidth - inset, h = svg.clientHeight;
+    const [x, y, width, height] = frame(view, w, h);
+    const extra = inset * width / w;
+    svg.setAttribute("viewBox", [x - extra, y, width + extra, height].join(" "));
+  }
+  function drag(view) {
+    const svg = document.getElementById("art");
+    let last;
+    svg.onpointerdown = (e) => {
+      if (e.pointerType === "touch" && !svg.closest(".full")) return;
+      svg.setPointerCapture(e.pointerId);
+      last = e;
+    };
+    svg.onpointermove = (e) => {
+      if (!last || last.pointerId !== e.pointerId) return;
+      const scale = svg.viewBox.baseVal.width / svg.clientWidth;
+      view.x = Math.max(-260, Math.min(260, view.x + (last.clientX - e.clientX) * scale));
+      view.y = Math.max(-230, Math.min(230, view.y + (last.clientY - e.clientY) * scale));
+      last = e;
+      redraw(view);
+    };
+    svg.onlostpointercapture = () => last = null;
+  }
+
+  // app/ui/workspaces.js
+  function workspace(t, s, u2, r) {
+    const titles = { desk: "Command centre", officer: "Traffic police", passenger: "Civilian assistance" };
+    const trip = s.trip;
+    const advisories = (s.advisories ?? []).filter((a) => a.region === r.region);
+    let content = `<div class="deskTitle">${titles[u2.role]}</div>`;
+    if (/^[a-z0-9-]{1,32}$/.test(u2.name ?? "")) content += '<small class="accountLabel">Signed in as ' + u2.name + "</small>";
+    if (s.duty !== void 0) content += button("duty", s.duty ? "On duty · End shift" : "Start shift", "soft");
+    if (s.duty !== void 0 && trip && !s.duty) content += "<small>Complete this assignment or ask the desk for relief.</small>";
+    if (s.roster && trip?.lead && !s.roster.includes(trip.lead)) content += '<p class="warning" role="alert">Lead is off shift or disconnected. Check coverage and reassign if needed.</p>';
+    if (s.roster) content += `<p>${s.roster.length} on duty · ${s.queue.length} active cases</p>`;
+    if (trip && u2.role === "passenger" && trip.phase === "received") content += '<p class="warning">' + t.waiting + "</p>";
+    if (trip && trip.passed < 3 && !u2.confirm) {
+      const civilian = u2.role === "passenger";
+      if (trip.delay) {
+        content += '<div class="warning" role="status"><strong>' + t.stuck + "</strong><small>" + (trip.delay === "seen" ? t.delaySeen : t.pendingDelay) + "</small></div>";
+        if (civilian) content += button("do-moving", t.moving, "secondary");
+        else if (trip.delay === "pending") content += button("do-seen", t.seen, "soft");
+      } else if (civilian && trip.events.length < 75) content += button("do-stuck", t.reportDelay, "secondary", "clock");
+    }
+    if (u2.role === "officer" && trip) content += `<p>Current checkpoint · <strong>${trip.passed === 3 ? t.ends[r.to] : t.stops[trip.index]}</strong></p>`;
+    if (u2.role === "desk" && trip?.lead && trip.passed < 3 && s.queue)
+      content += button(trip.notice > Date.now() ? "do-withdraw" : "do-publish", trip.notice > Date.now() ? "Withdraw advisory" : "Post 10 min practice advisory", "secondary");
+    if (advisories.length) content += `<div class="warning" role="status">Practice traffic advisory · ${[...new Set(advisories.map((a) => areas[a.region].via[a.stop][0]))].join(", ")}<small>GreenWay only · No road closure or route change</small></div>`;
+    return content;
+  }
+
+  // app/ui/fleet.js
+  function fleetPanel(s, u2) {
+    if (s.applications?.length) return "<h2>Operator requests</h2>" + s.applications.map((a) => `<p>${a.organisation} · ${a.vehicle}</p><div class="controls">${button("approved-" + a.id, "Approve practice access", "soft")}${button("rejected-" + a.id, "Reject", "secondary")}</div>`).join("");
+    if (!s.fleet || u2.route.type !== "ambulance" || s.trip || s.fleet === "approved") return "";
+    if (s.fleet === "pending") return "<p>Operator application awaiting desk review.</p>";
+    return `<section class="navigation"><strong>Request ambulance access</strong>
+ <p>${s.fleet === "rejected" ? "Previous application declined. " : ""}Use fictional details only. Enter 3–40 letters, digits, spaces or hyphens.</p>
+ <input id="organisation" placeholder="Organisation" aria-label="Organisation" maxlength="40">
+ <input id="vehicle" placeholder="Vehicle ID" aria-label="Vehicle ID" maxlength="40">
+ ${button("apply", "Submit for review", "soft")}</section>`;
+  }
+
+  // app/ui/conflict.js
+  var letter = (i) => i === 0 ? "A" : "B";
+  function conflict(t, s) {
+    const count = s.events.length;
+    const rows = s.tasks.map(({ eta }, i) => {
+      const unit = s.units[i];
+      return `<li class="${unit ? "past" : ""}"><i>${letter(i)}</i><div><strong>${t.stops[i]}</strong>
+  <small>${i ? t.ambulance : t.car} · ${s.critical === i ? t.critical : t.medium} · ${eta} ${t.min}</small></div>
+  <span>${unit ? unit.id + " · +" + unit.margin + " " + t.min : "—"}</span></li>`;
+    }).join("");
+    const help = [t.pairStart, t.pairEscalate, t.pairDone][count];
+    const controls2 = count === 0 ? ["A", "B"].map((k, i) => button("drill-" + k, "T-12 → " + k + " · " + t.stops[i], i ? "secondary" : "primary")).join("") : count === 1 ? button("drill-relief", t.backup + " · T-24", "primary") : button("drill-reset", t.repeat, "primary");
+    return `<div class="meta">${t.desk} · ${t[s.region]}</div>
+ <h1>${t.pair}</h1><ol>${rows}</ol><small>${t.estimated}</small>
+ <p aria-live="polite" class="${count === 1 ? "warning" : ""}">${help}</p>
+ ${controls2}${button("drill-exit", t.back, "plain cancel", "back")}`;
+  }
+
+  // app/map/conflict.js
+  function conflictArt(t, s, traffic) {
+    const labels = [[239, 416], [349, 305]];
+    return streets(traffic) + labels.map(([x, y], i) => {
+      const unit = s.units[i];
+      const colour = unit ? "#007657" : "#9b5100";
+      const path = i ? "M276 164L349 305" : "M116 461L239 416";
+      return `<path d="${path}" fill="none" stroke="white" stroke-width="18"/>
+  <path d="${path}" fill="none" stroke="${colour}" stroke-width="10"/>
+  <g transform="translate(${x} ${y})">
+  <circle r="21" fill="${colour}" stroke="white" stroke-width="3"/>
+  <text y="7" text-anchor="middle" fill="white" font-size="20" font-weight="700">${i ? "B" : "A"}</text>
+  <text y="${i ? -32 : 48}" text-anchor="middle" fill="#123532" stroke="white" stroke-width="5"
+   paint-order="stroke" font-size="18" font-weight="600">${t.stops[i]}${unit ? " · " + unit.id : ""}</text></g>`;
+    }).join("");
+  }
+
+  // app/ui/vehicles.js
+  function vehicle(kind) {
+    const van = kind === "ambulance", paint = van ? "#f9fcfc" : "#5793c1", dark = van ? "#bbcbd5" : "#20517f";
+    const wheel = (x) => `<g transform="translate(${x} 44)"><circle r="10" fill="#152333"/><circle r="6.5" fill="#7790a1"/><circle r="5" fill="#dce5ec"/><circle r="2.6" fill="#435b70"/></g>`;
+    return `<svg class="vehicle" viewBox="0 0 128 60" aria-hidden="true">
+ <defs><linearGradient id="${kind}" x2="0" y2="1">
+ <stop stop-color="${paint}"/><stop offset=".58" stop-color="${paint}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>
+ <ellipse cx="64" cy="53" rx="57" ry="3.5" fill="#18344e" opacity=".13"/>
+ ${van ? `<path fill="#fa5554" d="M75 10V5h10v5z"/><path fill="#285dc3" d="M65 10V5h10v5z"/>
+ <path d="M6 42V13q0-4 5-4h68q7 0 12 6l13 15 12 2q5 1 5 6v8H6Z" fill="url(#ambulance)" stroke="#94aabd"/>
+ <path d="M7 33h57v5H7zm60 0h48l4 5H67Z" fill="#ec5554"/>
+ <path d="M65 13v30M89 30v13" stroke="#9fb2bd"/>
+ <path fill="#213c53" d="M69 14h11q5 0 10 6l8 9H69Z"/><path fill="#547489" d="M70 15h9l9 13H70Z"/>
+ <path fill="#e64551" d="M28 20h6v-6h6v6h6v6h-6v6h-6v-6h-6Z"/>
+ <path fill="#ffb252" d="M9 12h7v3H9zm45 0h7v3h-7Z"/>` : `<path fill="url(#car)" stroke="#215076" d="M7 42V28l6-9q3-4 8-4h45q8 0 14 5l14 9 20 3q7 1 7 9v5H7Z"/>
+ <path fill="#1d354c" d="m14 28 6-10h45q6 0 12 4l11 7Z"/>
+ <path fill="#52738a" d="M24 19h20l8 9H18zm36 0h6q7 0 19 9H69Z"/>
+ <path stroke="#84b6d1" stroke-width="2" d="M33 18v11m22-11v11m12-11 10 11"/>
+ <path stroke="#1a456a" d="M56 29v13m31-14v7M34 16h-9l2-3h39l5 3"/>
+ <path fill="#b3cee1" d="M9 31h96v1H9Z"/><path fill="#162d43" d="M40 33h7v2h-7zm21 0h7v2h-7zm20-7h8v4h-8Z"/>`}
+ <path fill="#263c4e" d="M5 41h117v6H5Z"/><path fill="#edf3f6" d="M109 34h10v4h-7Z"/>
+ <path fill="#e44b49" d="M6 29h6v7H6Z"/>${wheel(27)}${wheel(97)}</svg>`;
+  }
+
+  // app/ui/home.js
+  function home(t, r, role, shared, fleet) {
+    if (role !== "passenger" && shared) return `<div class="empty">${ico(role, 44)}<h1>${role === "desk" ? "Select a request" : "Waiting for duty"}</h1><p>${role === "desk" ? "New practice cases appear here automatically." : "Keep this tab open to receive assigned cases."}</p></div>`;
+    if (role !== "passenger") return `<div class="empty">${ico(role, 44)}<h1>${t.idle}</h1><p>${t.idleText}</p>
+ ${role === "desk" && regions[r.region].supported ? button("drill-reset", t.pair, "primary") : ""}
+ ${shared ? "" : button("role-passenger", t.passenger, "soft", "user", "arrow")}</div>`;
+    if (!regions[r.region].supported) return `<h1>${t.rural}</h1><p>${t.unsupported}</p>
+ <p class="warning">${t.noCoverage}</p>${button("region-blr", t.blr, "primary", "pin", "arrow")}`;
+    const stop = (key2, title, list, icon) => pick(key2, title, list, r[key2], `
+ <span class="endpoint ${key2}">${icon}</span><span><small>${title}</small><strong>${list[r[key2]]}</strong></span>`);
+    return `<h1>${t.heading}</h1><p class="sub">${t.sub}</p>
+ <div class="vehicles" role="group" aria-label="${t.choose}">
+ ${["car", "ambulance"].map((type) => `<button data-act="type-${type}" aria-pressed="${type === r.type}">
+ <i>${ico("check", 13)}</i>${vehicle(type)}<strong>${t[type]}</strong></button>`).join("")}</div>
+ <div class="stops">${stop("from", t.from, t.origins, "<b></b>")}${stop("to", t.to, t.ends, ico("plus", 15))}</div>
+ ${fleet && fleet !== "approved" && r.type === "ambulance" ? "" : button("start", t.start, "primary", "", "arrow")}`;
+  }
+
+  // app/ui/status.js
+  function actions2(t, trip, u2) {
+    if (u2.shared && u2.role === "officer" && trip.lead !== u2.name) return "<p>Waiting for assignment from the control room.</p>";
+    if (u2.shared && u2.role === "desk" && !u2.officers?.length && trip.phase === "received") return "";
+    const role = roleFor(trip.phase);
+    if (role !== u2.role) return `<div class="rolehint">${t.wait} · ${t[role]}</div>
+ ${u2.shared ? "" : button("role-" + role, t.jump + " · " + t[role], "soft", role)}`;
+    const [main2, ...more] = choices(trip.phase);
+    const check = main2 === "submit" ? `<label class="review"><input type="checkbox" data-pick="review" ${u2.review ? "checked" : ""}>${t.review}</label>` : "";
+    const priority = main2 === "assign" ? pick(
+      "priority",
+      t.priority,
+      { medium: t.medium, high: t.high, critical: t.critical },
+      u2.priority,
+      t.priority + " · " + t[u2.priority]
+    ) : "";
+    return priority + check + button("do-" + main2, t[main2], "primary", "", "arrow") + more.map((k) => button("do-" + k, t[k], "secondary")).join("");
+  }
+  function status(t, trip, u2) {
+    const { phase, route, index, units, passed } = trip, passenger = u2.role === "passenger";
+    const tasks = scenario(route);
+    const alerts = { handover: t.same, uncovered: t.gap, onsite: t.exitCheck };
+    const allowed = !u2.shared && !!automatic({ trip });
+    const controls2 = allowed ? `<div class="controls">
+ ${button("play", u2.play ? t.pause : t.auto, "primary", u2.play ? "pause" : "play")}
+ ${button("next", t.next, "secondary", "next")}</div>` : "";
+    const list = tasks.map(({ zone }, i) => {
+      const unit = units[i];
+      const title = i < passed ? t.passed : i === index ? t[phase] : t.pending;
+      const detail = passenger ? "" : `<small>${zone} · ${unit ? unit.id + (unit.margin === null ? "" : " · +" + unit.margin + " " + t.min) : "—"}</small>`;
+      return `<li class="${i < passed ? "past" : i === index ? "current" : ""}"><i>${i < passed ? ico("check", 15) : i + 1}</i>
+    <div><strong>${t.stops[i]}</strong>${detail}</div><span>${title}</span></li>`;
+    }).join("");
+    return `<div class="meta">${ref(trip)} · ${t[route.type]} · ${t[route.region]}</div>
+ <h1 aria-live="polite">${t[phase]}</h1>
+ <p>${t.origins[route.from]} → ${t.ends[route.to]}</p>
+ <div class="progress"><b style="width:${passed * 100 / 3}%"></b></div>
+ ${!passenger ? `<p>${t.owner} · ${trip.owner}${trip.priority ? " · " + t[trip.priority] : ""} ${phase === "handover" ? " → " + tasks[index].zone : ""}</p>` : ""}
+ <ol>${list}</ol>${!passenger ? `<small>${t.estimated}</small>` : ""}
+ ${!passenger && trip.lead ? `<p>Lead · ${trip.lead}</p>` : ""}
+ ${controls(t, trip, u2)}
+ ${alerts[phase] ? `<p class="warning">${alerts[phase]}</p>` : ""}
+ ${limited(trip) ? `<p class="warning">${t.limit}</p>` : passenger ? controls2 + (!u2.play ? actions2(t, trip, u2) : "") : actions2(t, trip, u2)}
+ ${u2.shared ? externalMaps((passenger || passed === 3 ? t.ends[route.to] : t.stops[index]) + ", " + (route.region === "blr" ? "Bengaluru" : "New Delhi")) : ""}
+ ${phase !== "report" && !(u2.shared && u2.role === "officer" && trip.lead !== u2.name) ? button("stop", t.stop, "plain cancel") : ""}`;
+  }
+
+  // app/ui/history.js
+  var time = (at) => new Date(at).toTimeString().slice(0, 8);
+  var date = (trip) => new Date(trip.events[0].at).toLocaleDateString();
+  function history(t, s, u2) {
+    const chosen = s.history.find((tr) => tr.id === u2.detail);
+    if (chosen) {
+      const r = chosen.route;
+      return `${button("history", t.history, "plain return", "back")}
+  <h1>${t[chosen.phase]}</h1><p>${ref(chosen)} · ${date(chosen)} · ${t[r.region]}</p>
+  <b>${t.origins[r.from]} → ${t.ends[r.to]}</b>
+  <p>${t.steps} · ${chosen.passed} / 3</p>
+  ${chosen.priority && u2.role !== "passenger" ? `<p>${t.priority} · ${t[chosen.priority]}</p>` : ""}
+  ${chosen.review && u2.role !== "passenger" ? `<p class="warning">${t.reviewed}</p>` : ""}
+  ${button("trip", s.trip ? t.resume : t.newTrip, "primary", "", "arrow")}<h2>${t.events}</h2>
+  ${chosen.events.map((e) => `<div class="record"><time>${time(e.at)}</time><div><b>${t[e.phase]}</b><small>${t.stops[e.index]} ${u2.role !== "passenger" ? " · " + t[e.action] + (e.unit ? " · " + e.unit : "") : ""}</small></div></div>`).join("")}`;
+    }
+    return `<h1>${t.history}</h1>${!s.history.length ? `<div class="empty">${ico("clock", 44)}<h2>${t.empty}</h2><p>${t.emptyText}</p>${button("trip", s.trip ? t.resume : t.newTrip, "soft", "map")}</div>` : `<p>${u2.shared ? t.sharedHistory : t.historySub}</p>${s.history.map((tr) => `<button data-act="detail-${tr.id}" class="row">
+  ${ico(tr.phase === "complete" ? "check" : "cross")}<span>${ref(tr)} · ${t[tr.phase]}<small>${t[tr.route.region]} · ${date(tr)} · ${time(tr.events[0].at)}</small></span>${ico("arrow")}</button>`).join("")}
+ ${u2.shared || s.trip || u2.role !== "passenger" ? "" : button("wipe", t.clearHistory, "plain cancel")}`}`;
+  }
+
+  // app/ui/render.js
+  function header(t, u2) {
+    const roles = { passenger: t.passenger, officer: t.officer, desk: t.desk };
+    return `<header><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgZmlsbD0iIzAwNzc1OSIgcng9IjE4Ii8+CjxwYXRoIGZpbGw9IndoaXRlIiBkPSJNMTQgMjhoMTJWMTZoMTJ2MTJoMTJ2MTBIMzh2MTJIMjZWMzhIMTRaIi8+CjxwYXRoIGQ9Ik04IDM0aDEzbDUtOSA3IDE3IDUtMTBoMTgiIHN0cm9rZT0iIzAwNzc1OSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjQiLz4KPC9zdmc+Cg==" width="37" height="37" alt="">GreenWay</div>
+ <nav>${["trip", "history"].map((k, i) => button(k, u2.shared && !i && u2.role !== "passenger" ? u2.role === "desk" ? "Dispatch" : "Duties" : t[k], u2.tab === k ? "selected" : "plain", i ? "clock" : "map")).join("")}</nav>
+ <div class="tools">${pick("lang", t.language, names, u2.lang, ico("globe", 19) + "<span>" + t.languageLabel + "</span>")}
+ ${u2.shared ? button("logout", t[u2.role] + " · Sign out", "plain") : pick("role", t.role, roles, u2.role, `<i>${ico(u2.role === "passenger" ? "user" : u2.role, 18)}</i><span>${t[u2.role]}</span>`)}</div></header>`;
+  }
+  function map(t, r, u2, fixed) {
+    if (u2.shared && !u2.drill) return geoPanel(t, r, u2, fixed);
+    const loc = ico("pin", 18) + t[r.region];
+    return `<section class="map" aria-label="${t.map}">
+ <svg id="art" viewBox="0 0 705 610" role="img" aria-label="${t.map} · ${u2.drill ? t.pair : t.origins[r.from] + " → " + t.ends[r.to]}">
+ ${u2.drill ? conflictArt(t, u2.drill, u2.traffic) : mapArt(t, r, u2.active, u2.traffic)}</svg>
+ <div class="pinbar">${fixed ? `<span class="staticloc">${loc}</span>` : pick("region", t.city, Object.fromEntries(Object.keys(regions).map((k) => [k, t[k]])), r.region, loc)}</div>
+ <div class="maptop">${iconButton("traffic", u2.traffic ? t.hide : t.show, "layers", u2.traffic)}
+ ${iconButton("expand", u2.full ? t.close : t.expand, u2.full ? "cross" : "expand")}</div>
+ <div class="zooms">${iconButton("in", t.zoomIn, "plus")}${iconButton("out", t.zoomOut, "minus")}${iconButton("center", t.reset, "center")}</div>
+ <div class="legend"><span>${u2.drill ? t.assigned : t.route}</span>${u2.traffic ? `<span>${t.slow}</span><span>${t.busy}</span>` : ""}</div>
+ <small class="mapnote">${u2.full ? t.practice + " · " + t.disclaimer : t.map}</small></section>`;
+  }
+  function render(t, s, u2) {
+    const past = u2.tab === "history" && s.history.find((x) => x.id === u2.detail);
+    const route = (past || s.trip)?.route ?? u2.route;
+    if (u2.shared && !u2.drill) t = regional(t, route);
+    const body = u2.confirm ? `<h1>${t[u2.confirm === "stop" ? "confirm" : "confirmHistory"]}</h1>
+ ${button("confirm", t[u2.confirm === "stop" ? "yes" : "delete"], "primary danger")}${button("dismiss", t.no, "secondary")}` : u2.tab === "history" ? history(t, s, u2) : s.trip ? status(t, s.trip, u2) : u2.drill ? conflict(t, u2.drill) : home(t, route, u2.role, u2.shared, s.fleet);
+    return `${header(t, u2)}<main class="${u2.full ? "full" : ""}">
+ ${map(t, route, { ...u2, active: u2.tab === "trip" ? s.trip : past || null }, !!u2.drill || !!s.trip || u2.tab !== "trip")}
+ <section id="sheet" tabindex="-1">
+ <div class="ribbon"><span class="badge">${t.practice}</span><small>${t.disclaimer}</small></div>
+ ${u2.message ? `<p role="alert" class="warning">${t[u2.message]}</p>` : ""}
+ ${u2.shared && u2.tab === "trip" ? workspace(t, s, u2, route) : ""}
+ ${!!s.queue?.length && u2.tab === "trip" ? `<div class="queue"><strong>Active requests · ${s.queue.length}</strong>${s.queue.map((q, i) => button("case-" + i, (q.delay === "pending" ? t.stuck + " · " : "") + q.id.slice(-6) + " · " + t[q.area] + " · " + t[q.priority || q.phase], q.id === u2.selected ? "soft" : "secondary")).join("")}</div>` : ""}
+ ${u2.tab === "trip" && u2.role === "desk" ? fleetPanel(s, u2) : ""}
+ ${body}${u2.tab === "trip" && u2.role === "passenger" ? fleetPanel(s, u2) : ""}${u2.role === "desk" ? audit(t, s.audit) : ""}<footer>${ico("phone", 15)}${t.emergency}</footer></section></main>`;
+  }
+
+  // app/main.js
+  var root = document.getElementById("root");
+  var lang = readPreference("language");
+  var u = {
+    lang: Object.hasOwn(locales, lang) ? lang : preferred(navigator.languages),
+    role: "passenger",
+    tab: "trip",
+    route: { region: "blr", type: "car", from: 0, to: 0 },
+    traffic: true,
+    full: false,
+    play: false,
+    review: false
+  };
+  var hosted = true;
+  var setHelp;
+  var redrawLanguage;
+  if (!hosted) start(null);
+  else {
+    setHelp = setupHelp(u.lang, (code) => {
+      u.lang = code;
+      savePreference("language", code);
+      redrawLanguage?.();
+    });
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {
+    });
+    resume(root, start);
+  }
+  function start(session) {
+    const shared = !!session;
+    if (shared) {
+      root.innerHTML = "";
+      u.role = session.role;
+      u.name = session.name;
+    }
+    let poll, ended = false;
+    async function logout() {
+      if (ended) return;
+      ended = true;
+      sessionStorage.removeItem("gw.tab");
+      root.innerHTML = "";
+      clearInterval(poll);
+      clearTimeout(timer);
+      try {
+        await fetch("./logout", { method: "POST", headers: { "X-GreenWay-Tab": session.tab }, signal: AbortSignal.timeout(4e3) });
+      } finally {
+        location.replace("/");
+      }
+    }
+    u.shared = !!shared;
+    u.priority = "medium";
+    let selected = session?.room;
+    let store = shared ? roomStore(session.room, session.tab, logout) : localStore();
+    const view = fit();
+    let timer, busy = false, state = initial();
+    function drawMap() {
+      if (shared && !u.drill) {
+        const trip = u.tab === "trip" ? state.trip : state.history.find((t) => t.id === u.detail);
+        mount(view, trip?.route ?? state.trip?.route ?? u.route, trip, state.advisories);
+      } else {
+        drag(view);
+        redraw(view);
+      }
+    }
+    function paint(reset = false) {
+      if (ended) return;
+      if (state.trip || u.role !== "desk" || u.tab !== "trip") u.drill = null;
+      clearTimeout(timer);
+      const old = document.getElementById("sheet")?.scrollTop ?? 0;
+      const focus = document.activeElement?.dataset;
+      document.documentElement.lang = u.lang;
+      u.selected = selected;
+      u.officers = state.officers;
+      const dest = !reset && u.lastPoint === state.trip?.index && u.lastRoom === selected && root.querySelector?.(".navigation input")?.value;
+      u.lastPoint = state.trip?.index;
+      u.lastRoom = selected;
+      root.innerHTML = render(locales[u.lang], state, u);
+      const mapField = root.querySelector?.(".navigation input");
+      if (dest && mapField) {
+        mapField.value = dest;
+        mapField.parentElement.open = true;
+      }
+      drawMap();
+      const sheet = document.getElementById("sheet");
+      if (reset) sheet.focus({ preventScroll: true });
+      else {
+        sheet.scrollTop = old;
+        if (focus?.act || focus?.pick) {
+          const attr = focus.act ? "act" : "pick";
+          const match = [...root.querySelectorAll("[data-" + attr + "]")].find((n) => n.dataset[attr] === focus[attr]);
+          match?.focus({ preventScroll: true });
+        }
+      }
+      if (u.play && automatic(state) && !u.confirm && !document.hidden) timer = setTimeout(() => send(automatic(state), true), 3200);
+    }
+    async function send(action, auto = false, extra = {}) {
+      if (busy || ended || !action) return;
+      busy = true;
+      clearTimeout(timer);
+      try {
+        const cmd = {
+          ...extra,
+          action,
+          role: auto ? roleFor(state.trip.phase) : u.role,
+          version: state.version,
+          id: state.trip?.id,
+          lead: [u.lead, state.trip?.lead].find((n) => state.officers?.includes(n)) || state.officers?.[0],
+          priority: u.priority,
+          route: u.route,
+          review: u.review
+        };
+        const result = await store.send(cmd);
+        state = result.state;
+        u.lead = null;
+        u.priority = state.trip?.priority ?? "medium";
+        u.message = !result.changed ? "versionError" : !result.saved ? "offline" : null;
+        u.confirm = null;
+        if (action === "start" && result.changed) {
+          u.priority = "medium";
+          u.play = !shared;
+          u.review = false;
+          Object.assign(view, fit());
+        }
+        if (!automatic(state) || !result.changed) u.play = false;
+        if (!state.trip && ["cancel", "submit"].includes(action) && result.changed) {
+          u.tab = "history";
+          u.detail = state.history[0].id;
+          if (!shared) u.role = "passenger";
+          u.full = false;
+        }
+      } catch (error) {
+        if (error.message === "forbidden" && selected !== session?.room) {
+          returnToQueue();
+        } else {
+          u.message = "serviceLost";
+          u.play = false;
+        }
+      } finally {
+        busy = false;
+        paint(!auto);
+      }
+    }
+    root.onchange = (e) => {
+      const key2 = e.target.dataset.pick, value = e.target.value;
+      if (key2 === "lead") u.lead = value;
+      if (key2 === "priority") u.priority = value;
+      if (key2 === "review") {
+        u.review = e.target.checked;
+        return;
+      }
+      if (key2 === "lang") {
+        u.lang = value;
+        savePreference("language", value);
+        setHelp?.(value);
+      }
+      if (!shared && key2 === "role") {
+        u.role = value;
+        u.play = false;
+        u.confirm = null;
+        u.full = false;
+        u.tab = "trip";
+      }
+      if (["from", "to", "region"].includes(key2)) {
+        u.route[key2] = key2 === "region" ? value : Number(value);
+        Object.assign(view, fit());
+      }
+      paint();
+    };
+    root.onclick = (e) => {
+      const action = e.target.closest("button")?.dataset.act;
+      if (!action || busy) return;
+      const [key2, arg] = action.split("-");
+      if (key2 === "duty") return send("shift", false, { enabled: !state.duty });
+      if (["in", "out", "center"].includes(key2)) {
+        if (shared && !u.drill) {
+          if (key2 === "center") view.key = null;
+          else {
+            const scale = key2 === "in" ? 2 : 0.5;
+            if (view.level > 4 && scale === 2 || view.level < -6 && scale === 0.5) return;
+            view.level += key2 === "in" ? 1 : -1;
+            view.dx *= scale;
+            view.dy *= scale;
+          }
+          drawMap();
+        } else {
+          adjust(view, key2);
+          redraw(view);
+        }
+        return;
+      }
+      if (key2 === "apply") return send("apply", false, { organisation: root.querySelector("#organisation").value.trim(), vehicle: root.querySelector("#vehicle").value.trim() });
+      if (["approved", "rejected"].includes(key2)) return send("reviewFleet", false, { request: Number(arg), decision: key2 });
+      if (key2 === "case" && state.queue?.[Number(arg)]) {
+        selected = state.queue[Number(arg)].id;
+        store = roomStore(selected, session.tab, logout);
+        u.tab = "trip";
+        u.detail = null;
+        u.drill = null;
+        u.confirm = null;
+        u.review = false;
+        state = initial();
+        root.innerHTML = "";
+        refresh();
+        return;
+      }
+      if (key2 === "maps") {
+        const input = root.querySelector(".navigation input");
+        const url = directions(arg, input.value);
+        if (url) window.open(url, "_blank", "noopener,noreferrer");
+        else input.focus();
+        return;
+      }
+      if (shared && key2 === "logout") return logout();
+      if (shared && ["role", "next", "play", "wipe"].includes(key2)) return;
+      if (key2 === "drill" && u.role === "desk" && !state.trip) {
+        u.drill = arg === "exit" ? null : arg === "reset" ? drill(u.route.region) : decide(u.drill, arg);
+        Object.assign(view, fit());
+        return paint(true);
+      }
+      if (key2 === "start") return send("start");
+      if (key2 === "play") u.play = !u.play;
+      if (key2 === "next") {
+        u.play = false;
+        return send(automatic(state), true);
+      }
+      if (key2 === "do") return send(arg);
+      if (key2 === "type") u.route.type = arg;
+      if (key2 === "traffic") u.traffic = !u.traffic;
+      if (key2 === "expand") {
+        u.full = !u.full;
+        Object.assign(view, fit());
+      }
+      if (key2 === "role") {
+        u.role = arg;
+        u.play = false;
+      }
+      if (key2 === "region") u.route.region = arg;
+      if (key2 === "detail") u.detail = Number(arg);
+      if (["trip", "history"].includes(key2)) {
+        u.tab = key2;
+        u.detail = null;
+        u.full = false;
+        u.play = false;
+        u.confirm = null;
+      }
+      if (["stop", "wipe"].includes(key2)) {
+        u.confirm = key2;
+        u.play = false;
+      }
+      if (key2 === "dismiss") u.confirm = null;
+      if (key2 === "confirm") return send(u.confirm === "stop" ? "cancel" : "clearHistory");
+      paint(["history", "trip", "detail", "role", "stop", "wipe"].includes(key2));
+    };
+    function returnToQueue() {
+      selected = session.room;
+      store = roomStore(selected, session.tab, logout);
+      state = initial();
+      u.tab = "trip";
+      u.detail = null;
+      u.confirm = null;
+      u.full = false;
+      paint();
+    }
+    let reading;
+    async function refresh() {
+      if (busy || ended || reading === store) return;
+      reading = store;
+      const source = store, expected = state.version;
+      try {
+        const s = await store.read();
+        if (busy || ended || source !== store || expected !== state.version) return;
+        const duty = shared && nextDuty(u.role, selected, s);
+        if (duty) {
+          selected = duty;
+          store = roomStore(selected, session.tab, logout);
+          u.tab = "trip";
+          u.detail = null;
+          u.full = false;
+          u.confirm = null;
+          u.review = false;
+          state = initial();
+          root.innerHTML = "";
+          refresh();
+          return;
+        }
+        if (JSON.stringify([s.advisories, s.roster, s.duty]) !== JSON.stringify([state.advisories, state.roster, state.duty]) || s.fleet !== state.fleet || JSON.stringify(s.applications) !== JSON.stringify(state.applications) || JSON.stringify(s.queue) !== JSON.stringify(state.queue) || s.version !== expected || JSON.stringify(s.officers) !== JSON.stringify(state.officers) || !root.childElementCount || u.message === "serviceLost") {
+          state = s;
+          u.play = false;
+          u.lead = null;
+          u.priority = s.trip?.priority ?? "medium";
+          u.confirm = null;
+          u.review = false;
+          u.message = null;
+          paint();
+        }
+      } catch (error) {
+        if (source !== store || ended || busy || expected !== state.version) return;
+        if (error.message === "forbidden" && selected !== session?.room) return returnToQueue();
+        if (u.message !== "serviceLost") {
+          u.message = "serviceLost";
+          u.play = false;
+          paint();
+        }
+      } finally {
+        if (reading === source) reading = null;
+      }
+    }
+    window.addEventListener("resize", () => {
+      if (root.childElementCount) drawMap();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        clearTimeout(timer);
+        u.play = false;
+      } else paint();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        u.full = false;
+        u.confirm = null;
+        paint();
+      }
+    });
+    refresh();
+    if (shared) {
+      poll = setInterval(refresh, 2e3);
+      window.addEventListener("online", refresh);
+      window.addEventListener("offline", () => {
+        u.message = "serviceLost";
+        paint();
+      });
+      setTimeout(logout, Math.max(0, session.until - Date.now()));
+      window.addEventListener("pageshow", (e) => {
+        if (e.persisted) location.reload();
+      });
+    }
+    redrawLanguage = () => paint();
+  }
+})();
+</script></body></html>
